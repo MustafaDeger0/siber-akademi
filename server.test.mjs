@@ -25,7 +25,7 @@ test('HTTP profiles, cookie isolation, real leaderboard, server rewards and orig
  }
  try{
   assert.equal((await request('/health')).status,200);for(const path of ['/app.mjs','/app.css','/worlds.mjs','/characters.mjs','/badge-art.mjs','/rewards-v3.css']){const asset=await request(path);assert.equal(asset.status,200);assert.ok((await asset.text()).length>50);}
-  const home=await request('/');assert.ok((await home.text()).includes('Siber Akademi'));
+  const firstAsset=await request('/app.mjs');assert.ok(firstAsset.headers.get('etag'));const cached=await request('/app.mjs',{headers:{'if-none-match':firstAsset.headers.get('etag')}});assert.equal(cached.status,304);assert.equal(await cached.text(),'');assert.equal(firstAsset.headers.get('cache-control'),'no-cache');const home=await request('/');assert.ok((await home.text()).includes('Siber Akademi'));
   assert.equal((await call(a,'/api/me')).data.player,null);assert.match(a.cookie,/^academy=[\w-]{43}$/);
   assert.match((await call(a,'/api/me')).cookie,/HttpOnly; SameSite=Lax/);
   assert.equal((await call(a,'/api/profile',{username:'Kasif_1',avatar:'fox'},'PUT')).status,200);

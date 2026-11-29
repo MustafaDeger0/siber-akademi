@@ -1,7 +1,7 @@
 import {createAuth,resolvePlayer} from './lib/auth.mjs';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {openDatabase} from './lib/database.mjs';
 import {api} from './lib/api.mjs';
@@ -14,7 +14,7 @@ export function createApp(db,{production=process.env.NODE_ENV==='production',pub
  const cookieName=production?'__Host-academy':'academy';
  const html=readFileSync(new URL('./public/index.html',import.meta.url));
  const favicon=readFileSync(new URL('./public/favicon.svg',import.meta.url));
- const assets=new Map(['/app.css','/app.mjs','/worlds.mjs','/characters.mjs','/badge-art.mjs','/rewards-v3.css','/readability-v4.css','/screen-fit.css','/adventure.css','/adventure-data.mjs','/adventure-ui.mjs','/learning-rules.mjs','/challenge-content.mjs','/question-ui.mjs','/activities.css','/learning-lab-data.mjs','/learning-lab.css','/home.mjs','/home.css','/visual-data.mjs','/visual-scenes.mjs','/visual-activities.css','/account-ui.mjs','/journey-ux.css','/admin.mjs'].map(path=>[path,{body:readFileSync(new URL('./public'+path,import.meta.url)),type:path.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8'}]));
+ const assets=new Map(['/app.css','/app.mjs','/worlds.mjs','/characters.mjs','/badge-art.mjs','/rewards-v3.css','/readability-v4.css','/screen-fit.css','/adventure.css','/adventure-data.mjs','/adventure-ui.mjs','/learning-rules.mjs','/challenge-content.mjs','/question-ui.mjs','/activities.css','/learning-lab-data.mjs','/learning-lab.css','/home.mjs','/home.css','/visual-data.mjs','/visual-scenes.mjs','/visual-activities.css','/account-ui.mjs','/journey-ux.css','/experience.css','/admin.mjs'].map(path=>[path,{body:readFileSync(new URL('./public'+path,import.meta.url)),type:path.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8'}]));
  const rates=new Map();
  const timer=setInterval(()=>rates.clear(),60000);timer.unref();
  const server=createServer(async(req,res)=>{
@@ -26,7 +26,7 @@ export function createApp(db,{production=process.env.NODE_ENV==='production',pub
    if(req.method==='GET'&&url.pathname==='/')return send(200,html,'text/html; charset=utf-8');
    if(req.method==='GET'&&url.pathname==='/yonetim')return send(200,adminHtml,'text/html; charset=utf-8');
    if(req.method==='GET'&&url.pathname==='/favicon.svg')return send(200,favicon,'image/svg+xml');
-   if(req.method==='GET'&&assets.has(url.pathname)){const asset=assets.get(url.pathname);return send(200,asset.body,asset.type);}
+   if(req.method==='GET'&&assets.has(url.pathname)){const asset=assets.get(url.pathname);asset.etag||='"'+createHash('sha256').update(asset.body).digest('hex')+'"';const headers={'Content-Type':asset.type,'Cache-Control':'no-cache',ETag:asset.etag,'X-Content-Type-Options':'nosniff'};if(req.headers['if-none-match']===asset.etag){res.writeHead(304,headers);return res.end();}res.writeHead(200,headers);return res.end(asset.body);}
    if(!url.pathname.startsWith('/api/'))return send(404,'{"error":"Sayfa bulunamadı."}');
    if(!['GET','PUT','POST'].includes(req.method))return send(405,'{"error":"Geçersiz işlem."}');
    if(req.method!=='GET'&&req.headers.origin!==new URL(origin).origin)return send(403,'{"error":"İstek doğrulanamadı."}');

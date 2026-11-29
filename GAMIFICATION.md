@@ -42,3 +42,22 @@ Profil, eski karşılama sayfasını yeniden kullanmaz. Masaüstünde ekran yük
 Temel adalardaki otuz karar korunarak sekiz sunum/etkileşim biçimine geçildi: tekli seçim, çoklu seçim, sıralama, eşleştirme, doğru/yanlış, görsel alan seçimi, sınıflandırma ve çizgi roman üzerinden karar. Çizgi romanın yanıtı tekli seçimdir; farkı, sosyal durumu art arda gelen görsel karelerden yorumlamaktır. Sınıflandırmada her karta bir kategori atanır; sürükleme zorunlu değildir.
 
 Uygula bölümündeki iki görev, altı yeni görevle sekize çıkarıldı. Sırasıyla ödül mesajındaki kanıt, hesap koruma alışkanlıkları, fotoğrafta kişisel bilgi, zarar yaymadan arkadaş desteği, kaynakların niteliği ve yenilenen ödeme koşulları uygulanır. Görseller dikkat dağıtan ödül animasyonu yerine karar için gerekli bağlamı taşır. İşaretlenecek alanlara metinli alternatif ve klavye erişimi sağlanır. Yönetim panelindeki uygulama paydası güncel görev sayısını kullanır.
+
+## 29 Kasım 2026: uluslararası örneklerden uygulama kararları
+
+Bu, bütün dünyayı kapsadığı iddia edilen bir tarama değil, altı temsilî ürünün resmî kaynaklarından seçilmiş bir tasarım karşılaştırmasıdır. Ürünlerin pazarlama iddiaları uygulamamız için etkililik kanıtı sayılmaz.
+
+| Örnek ve birincil kaynak | Alınan ilke | Siber Akademi karşılığı |
+|---|---|---|
+| [Duolingo](https://blog.duolingo.com/time-spent-learning-well/) | XP toplamından çok öğrenmeye bağlı görevler | Yeni: kullanıcı seçimiyle son yedi günde 1/3/5 çalışma günü hedefi. Gün kaçırma cezası yok. |
+| [Khan Academy](https://support.khanacademy.org/hc/en-us/articles/360037494231-What-are-Mastery-Challenges) | Öğrenilmiş becerilere geri dönme ve ustalık takibi | Mevcut zamanlı tekrara ek olarak öğrenme/uygulama/ipucusuz hatırlamayı ayıran yeni beceri pasaportu. |
+| [ClassDojo](https://www.classdojo.com/en-us/points/) | Belirli beceriye olumlu geri bildirim | Mevcut öğretmen notları ve hata sonrası açıklama korunur. Sonuçlar artık varsayılan olarak öğrencinin devam düğmesini bekler. |
+| [Minecraft Education](https://education.minecraft.net/en-us/discover/what-is-minecraft) | Ortak üretim, uygulama ve erişilebilirlik | Mevcut rol paylaşmalı ortak plan ve uygulama ekranları korunur; sakin mod ve okunabilir alan seçimi eklenir. |
+| [Code.org](https://support.code.org/hc/en-us/articles/26001058366093-Teaching-Computer-Science-Fundamentals-Courses-A-F) | Küçük görevden daha karmaşık uygulamaya ilerleme | Mevcut sıralı ada kilitleri ve farklı soru biçimleri korunur. |
+| [SuperBetter](https://superbetter.zendesk.com/hc/en-us/articles/13566227442075-What-is-a-Challenge) | Temalı küçük görev kümeleri | Mevcut ada temaları ve görsel görevler tek rota içinde tutulur; sağlık veya terapi sonucu vaat edilmez. |
+
+Haftalık gösterge yalnızca bu sürümden sonra sunucunun kaydettiği öğrenme günlerini sayar. Aynı gün tekrar yapmak gün sayısını artırmaz. Eski kayıtlara uydurma çalışma günleri eklenmez. Son 60 günlük tarih anahtarları tutulur; konum veya gerçek ad toplanmaz. Hedef tercihi XP ya da ödül değiştirmez.
+
+Numaralı görsel kontrolleri görselden ayrı bir şeride taşındı. Böylece telefon genişliği veya metin büyütme sırasında metnin üzerine sayı rozeti gelmez. Metinli seçenekler ve görselin metin dökümü korunur. Sakin mod animasyonları kapatır; bütün cevaplarda otomatik geçiş isteğe bağlıdır.
+
+Gerçek sınıfta pilot uygulama, madde güçlüğü analizi ve öğrenme/kalıcılık değerlendirmesi hâlâ gerekir. Bu değişiklikler 'en iyi' veya pedagojik etkisi kanıtlanmış ürün iddiası oluşturmaz.
