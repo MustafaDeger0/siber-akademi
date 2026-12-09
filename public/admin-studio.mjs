@@ -1,0 +1,24 @@
+import {projects,cases,rubric,confidenceLabels} from './studio-data.mjs';
+import {worlds} from './worlds.mjs';
+export function adminStudio(player,api,status,reload){
+ const s=player.learning?.studio;if(!s)return null;
+ const box=document.createElement('details');box.className='admin-studio';const summary=document.createElement('summary');summary.textContent='Olay dosyaları, karar gerekçeleri ve öğrenci ürünleri';box.append(summary);
+ const text=(tag,value,parent=box)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+ const reflection=Object.entries(s.reflections);text('h3','Karar gerekçeleri');
+ if(!reflection.length)text('p','Henüz gerekçe kaydı yok.');
+ for(const [skill,r] of reflection){const article=document.createElement('article');box.append(article);text('h4',worlds.find(w=>w.id===skill)?.name||skill,article);text('p',(r.correct?'Doğru karar':'Yanlış karar')+' · '+confidenceLabels[r.confidence],article);text('p',r.reason,article);
+  const form=document.createElement('form'),label=document.createElement('label');label.textContent='Gerekçenin açıklığı ve durumdaki kanıta bağlantısı';const select=document.createElement('select');select.required=true;select.append(new Option('Düzey seç',''));rubric.find(x=>x.id==='reasoning').levels.forEach((level,i)=>select.append(new Option(i+' · '+level,String(i))));select.value=r.assessment?String(r.assessment.score):'';label.append(select);const noteLabel=document.createElement('label');noteLabel.textContent='Gerekçeyi geliştirmek için önerin';const note=document.createElement('textarea');note.required=true;note.minLength=5;note.maxLength=500;note.rows=2;note.value=r.assessment?.note||'';noteLabel.append(note);const button=document.createElement('button');button.className='secondary';button.textContent='Gerekçeye geri bildirim gönder';form.append(label,noteLabel,button);article.append(form);form.onsubmit=async e=>{e.preventDefault();if(!form.reportValidity())return;button.disabled=true;try{await api('assess',{kind:'reflection',ref:player.ref,item:skill,revision:r.at,score:Number(select.value),note:note.value});status('Karar gerekçesi değerlendirildi.');await reload();}catch(e){status(e.message);}finally{button.disabled=false;}};
+ }
+ text('h3','Olay kararlarının izi');
+ const runs=s.cases.filter(c=>c.run);if(!runs.length)text('p','Henüz olay kaydı yok.');
+ for(const entry of runs){const article=document.createElement('article');box.append(article);text('h4',cases.find(c=>c.id===entry.id).title+' · '+(entry.run.complete?'Tamamlandı':'Devam ediyor'),article);const list=document.createElement('ol');article.append(list);for(const h of entry.run.history)text('li',h.label+' → '+h.outcome,list);}
+ text('h3','Üretim atölyesi · Ölçütler 0–2');text('p','0: henüz gösterilmedi · 1: kısmen gösterildi · 2: açıkça gösterildi. Değerlendirme XP’yi veya ada kilitlerini değiştirmez.');
+ const works=s.projects.filter(p=>p.work);if(!works.length)text('p','Henüz öğrenci ürünü yok.');
+ for(const entry of works){const p=projects.find(p=>p.id===entry.id),w=entry.work,article=document.createElement('article');box.append(article);text('h4',p.title+' · Sürüm '+w.revision+' · '+(w.status==='submitted'?'Gönderildi':'Taslak'),article);p.fields.forEach((label,i)=>{text('b',label,article);text('p',w.fields[i]||'Boş',article);});
+  if(w.status!=='submitted'){text('p','Öğrenci gönderdiğinde değerlendirme açılır.',article);continue;}
+  const form=document.createElement('form');article.append(form);for(const r of rubric){const label=document.createElement('label');label.textContent=r.name;const select=document.createElement('select');select.name=r.id;select.required=true;const empty=new Option('Bir düzey seç','');select.append(empty);r.levels.forEach((level,i)=>select.append(new Option(i+' · '+level,String(i))));select.value=w.assessment?.revision===w.revision?String(w.assessment.scores[r.id]):'';label.append(select);form.append(label);}
+  const label=document.createElement('label');label.textContent='Somut geri bildirim ve sonraki adım';const note=document.createElement('textarea');note.name='note';note.rows=3;note.minLength=5;note.maxLength=500;note.required=true;note.value=w.assessment?.note||'';label.append(note);form.append(label);const save=document.createElement('button');save.className='secondary';save.textContent='Ölçütlerle değerlendir ve gönder';form.append(save);
+  form.onsubmit=async e=>{e.preventDefault();if(!form.reportValidity())return;save.disabled=true;try{const f=new FormData(form);await api('assess',{ref:player.ref,item:p.id,revision:w.revision,scores:Object.fromEntries(rubric.map(r=>[r.id,Number(f.get(r.id))])),note:f.get('note')});status('Öğrenci çalışması değerlendirildi. Geri bildirim portfolyosuna eklendi.');await reload();}catch(e){status(e.message);}finally{save.disabled=false;}};
+ }
+ return box;
+}

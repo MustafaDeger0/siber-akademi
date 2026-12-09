@@ -61,3 +61,26 @@ Haftalık gösterge yalnızca bu sürümden sonra sunucunun kaydettiği öğrenm
 Numaralı görsel kontrolleri görselden ayrı bir şeride taşındı. Böylece telefon genişliği veya metin büyütme sırasında metnin üzerine sayı rozeti gelmez. Metinli seçenekler ve görselin metin dökümü korunur. Sakin mod animasyonları kapatır; bütün cevaplarda otomatik geçiş isteğe bağlıdır.
 
 Gerçek sınıfta pilot uygulama, madde güçlüğü analizi ve öğrenme/kalıcılık değerlendirmesi hâlâ gerekir. Bu değişiklikler 'en iyi' veya pedagojik etkisi kanıtlanmış ürün iddiası oluşturmaz.
+
+## 9 Aralık 2026: karar, gerekçe, üretim ve dünyanın değişimi
+
+Bu sürüm önerilen 1, 2, 3 ve 5. geliştirmeleri uygular. Deneysel ön test/son test paneli veya gerçek sınıf pilotu bu sürümün kapsamında değildir.
+
+| Tasarım | Öğrencinin yaptığı | Öğretmenin inceleyebildiği kanıt |
+|---|---|---|
+| Dallanan olay dosyası | Bir seçimin sonucuna göre değişen sahneyi inceler; hatadan sonra güvenli plana döner | Sahne, seçim, sonuç ve çıkarılan güvenlik ilkesi |
+| Eminlik ve gerekçe | Her adanın son kararında, doğru yanıt gösterilmeden önce eminliğini ve nedenini belirtir | Öğrencinin kendi ifadesi, cevap doğruluğu, eminlik ve öğretmen yorumu |
+| Üretim atölyesi | Öğrendiğini kurgusal bir mesaj, rehber, afiş, sahne veya plana dönüştürür | Üç alandan oluşan ürün, sürümü ve ölçütlere göre öğretmen değerlendirmesi |
+| Dünyada görünür katkı | Adaları ve ortak takım görevini tamamlar | Sunucunun gerçek tamamlanma kaydından türeyen dünya değişimi |
+
+Üç olay: arkadaş hesabından gelen ödül mesajı (Mesaj Feneri sonrasında), fotoğraf izni ve arkadaş desteği (Dostluk Köprüsü sonrasında), yenilenen oyun aboneliği ve kaynak kontrolü (Oyun Limanı sonrasında). Bunlar gerçek bağlantı açmayan, şifre/ödeme almayan güvenli simülasyonlardır. Seçimler sonraki sahneyi değiştirir; hata sonrası onarma yolları vardır. Dosya kaldığı sahneden devam eder; tamamlanmış dosyada bütün kararların sonuçları okunur. Tekrar başlatınca önceki son rapor sunucuda sınırlı biçimde korunur. Olay döngüsü, geçersiz seçim, sahne atlama ve tekrar isteği sunucuda kontrol edilir.
+
+Altı atölye görevi ilgili ada tamamlanınca açılır. Görevler: şüpheli mesaj kartı, hesap koruma rehberi, güvenli paylaşım afişi, dostluk sahnesi, doğrulama rehberi ve bilinçli oyun planı. Üç adımlı editörde öğrenci kendi metnini yazar; görsel kartı metinden oluşturulur. Mobilde önizleme isteğe bağlı açılır. Kaydetme ve gönderme düğmeleri görünür alt alanda kalır. Taslak kaydı ile öğretmene gönderim ayrıdır. Ürünler herkese açık değildir; öğrenci ve yetkili yönetici görebilir.
+
+Ürün değerlendirmesinde doğruluk, gerekçe/kanıt ve uygulanabilirlik için 0, 1, 2 düzeyleri kullanılır. Düzeylerin açıklamaları öğrenciye önceden sunulur. Gerekçeler ayrıca açıklık ve kanıtla bağlantı açısından değerlendirilebilir. Açık uçlu metinlere otomatik doğruluk veya yapay zekâ notu verilmez. Öğretmen geri bildirimi portfolyoda görünür. Metin değişince sürüm yükselir; önceki değerlendirme eski sürüme ait olarak işaretlenir. Eski sürümün öğretmen ekranından değerlendirilmesi sunucuda reddedilir. Tekrar gönderme XP üretmez ve ada kilitlerini değiştirmez.
+
+Dünya restorasyonu tamamlanan adanın kalıcı kaydını kullanır: fener ışıkları, kale kalkanı, bahçe çiçekleri, onarılmış köprü, mercek ışığı ve liman bayrağı. Sonradan yapılan bir tekrar hatası dünyayı geri karartmaz. Ortak fener, gerçek rol paylaşmalı takım görevi tamamlandığında görünür. Karakter sözleri hangi güvenli davranışın dünyadaki değişime karşılık geldiğini açıklar.
+
+Eminlik, öğrencinin kendi beyanıdır; tek başına psikometrik ölçüm sayılmaz. Her adanın son kararı kısa ayrı bir ekranda gerekçelendirilir; tüm sorulara yazı yükü eklenmez. Son gerekçe ada başına saklanır; bütün geçmiş yanıtların saklandığı iddia edilmez. Eski tarayıcıların açık oturumlarını bitirebilmesi için önceki API biçimi uyumludur; yeni arayüz son kararda gerekçe adımını kullanır. Genel öğretmen notu mevcut sıfırlama davranışıyla korunur; öğrenci sıfırlamayı açıkça onaylarsa olay/ürün/gerekçe kayıtları da sıfırlanır.
+
+Doğrulama: 61 Node testi; önceki uçtan uca akışlar; yeni stüdyoda kapalı ada önkoşulları, olay devamı, taslak/gönderim/değerlendirme/revizyon, metin güvenliği ve 320/390/1536 px görünüm kontrolleri. Bu kontroller yazılım davranışını sınar; öğrenme etkililiği veya ders notu garantisi oluşturmaz.
