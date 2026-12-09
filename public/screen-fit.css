@@ -48,3 +48,7 @@ dialog{max-height:calc(100dvh - 24px)}
 }
 @media(min-width:820px) and (max-height:700px){.region-cover .island-art{width:110px}.region-cover{padding:12px 22px}.stage-list li{min-height:53px;padding:8px 0}.quiz-body{padding-top:10px;padding-bottom:10px}.quiz-body>h2{font-size:23px}.quiz-progress{margin-bottom:8px}.quiz-bottom{padding-top:8px;padding-bottom:12px}.region-bottom{padding-top:4px}.round-rule{font-size:14px}}
 @media(min-width:1000px) and (min-height:620px) and (max-height:800px){.layout:has(.map-layout) .guide-card p{display:none}.layout:has(.map-layout) .guide-card>svg{width:62px}.layout:has(.map-layout) .guide-card{padding-bottom:10px}.layout:has(.map-layout) .lesson-note{font-size:13px}.layout:has(.map-layout) .lesson-note span,.layout:has(.map-layout) .lesson-note small{font-size:14px}}
+
+.region-dialog[open] { display:block; width:min(540px,calc(100% - 24px)); }
+.region-dialog .region-bottom { display:flex; flex-direction:column; align-items:stretch; padding:16px 24px; gap:14px; }
+.region-dialog .region-badge { justify-content:center; }
