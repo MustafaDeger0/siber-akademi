@@ -32,8 +32,7 @@ body{background:#e6f6ff;color:var(--ink)}
 .sea-avatar svg{width:100%;height:100%}
 .sea-map{height:calc(100dvh - var(--sea-bar));position:relative;overflow:hidden;min-height:460px}
 .sea-world{position:absolute;inset:0;overflow:hidden;--width:100%}
-.sea-world:before,.sea-route{position:absolute;inset:0;width:var(--width);height:100%;pointer-events:none}
-.sea-world:before{content:"";background:url(deniz.webp) center/100% 100% no-repeat;z-index:0}
+.sea-route{position:absolute;inset:0;width:var(--width);height:100%;pointer-events:none}
 .sea-route{fill:none;stroke:#fffef1;stroke-width:3.1;stroke-linecap:round;stroke-dasharray:3 8;filter:drop-shadow(0 1px 2px #056480);z-index:0}
 .sea-intro{z-index:1;position:absolute;left:4vw;top:6.5%;text-shadow:0 2px 0 #ffffffa8}
 .sea-intro h1{font-size:clamp(38px,4.4vw,74px);letter-spacing:-.045em}
@@ -49,8 +48,6 @@ body{background:#e6f6ff;color:var(--ink)}
 .sea-isle.done i{color:white;background:#019c79}
 .now .sea-label{background:#ffd358;border:3px solid white;color:#512c06;box-shadow:0 4px #cd751e,0 7px 15px #16334d50}
 .sea-isle.now i{background:#fff6d6}
-.sea-isle.now:before{content:"";position:absolute;top:-12%;width:21px;height:21px;transform:rotate(45deg);background:#ffcf41;border:4px solid white;border-radius:7px;box-shadow:2px 2px 1px #b06a12;animation:float 2s ease-in-out infinite}
-@keyframes float{50%{translate:0 -9px}}
 .sea-bottom{position:absolute;bottom:4%;left:3%;right:3%;justify-content:space-between;pointer-events:none}
 .sea-bottom button{pointer-events:auto}
 .sea-round{width:48px;height:48px;background:#fffef8;border-radius:50%;box-shadow:0 4px #194b6a55,0 3px 16px #16406733}
@@ -96,8 +93,6 @@ body dialog button{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
 body dialog .quiz-body{overscroll-behavior:contain}
 body dialog .choice>span:last-child{min-width:0;overflow-wrap:anywhere}
 body dialog select,body dialog input{max-width:100%;min-width:0}
-body .adventure-tabs [aria-selected=true]{background:#1269b6;box-shadow:0 3px #084787}
-body .adventure-tabs [aria-selected=true] b{color:white}
 @media(hover:hover){.sea-isle:enabled:hover .sea-label,.sea-round:hover,.sea-start:hover{transform:translateY(-3px)}.sea-links button:hover{background:#e1f2ff}}
 @media(max-width:1100px){
  .sea-header{padding:0 2vw}
@@ -127,9 +122,8 @@ body .adventure-tabs [aria-selected=true] b{color:white}
  .sea-meter{font-size:14px;gap:6px;margin:0}
  .sea-meter progress{width:15vw;height:12px;border-width:2px}
  .sea-world{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;overflow:visible}
- .sea-world:before,.sea-route,.sea-isle.now:before{display:none}
+ .sea-route{display:none}
  .sea-world .sea-isle{width:100%;height:100%;border-radius:20px;border:3px solid #ffffffcc;overflow:hidden;box-shadow:0 4px #0a598c40;background:#cdf1ff;isolation:isolate}
- .sea-world .sea-isle:after{content:"";position:absolute;inset:0 0 24px;z-index:-1;background-image:url(deniz.webp);background-size:338% 355%;background-position:calc((var(--cx) - 14.79%) * 1.42) calc((var(--cy) - 14.08%) * 1.392)}
  .sea-isle.now{border-color:#ffcd40}
  .sea-world .sea-label{width:100%;min-height:34px;justify-content:center;font-size:clamp(12px,3.45vw,17px);padding:5px 2px;gap:4px;border:0;border-radius:0;box-shadow:none;white-space:normal}
  .sea-bottom{gap:8px}
@@ -161,10 +155,94 @@ body .adventure-tabs [aria-selected=true] b{color:white}
  .sea-isle .sea-label{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.sea-shell *{animation:none!important;transition:none!important}}
-body:has(.sea-map) #toast{bottom:clamp(85px,14dvh,156px);max-width:90vw}
+body:has(.sea-map) #toast{top:calc(var(--sea-bar) + 8px);bottom:auto;max-width:90vw}
 @media(max-height:650px) and (max-width:740px){
  :root{--sea-bar:96px}
  .sea-header{grid-template-rows:48px 44px}
  .sea-map{padding-block:6px 12px;gap:8px}
  .sea-world{gap:9px}
+}
+/* Vector archipelago */
+.sea-shell{min-height:100dvh;background:#e6f6ff}
+.sea-map{background:radial-gradient(ellipse at 0 0,#edfcff 0%,transparent 42%),linear-gradient(170deg,#91e8ef,#4acee2 46%,#289bda)}
+.ripples{position:absolute;inset:0;pointer-events:none}
+.sea-isle .landmark{position:absolute;bottom:22px;width:100%;height:calc(100% - 15px);filter:drop-shadow(0 5px 0 #176b9536);transition:transform .2s}
+.sea-isle:enabled:hover .landmark{transform:translateY(-4px)}
+.sea-label{position:relative}
+.sea-isle{height:31%;translate:-50% -90%;width:22%}
+.sea-isle.now .sea-label{background:#ffd358}
+.sea-links button{padding:12px clamp(8px,1vw,18px);gap:6px}
+.sea-links{gap:3px}
+.sea-header{padding-inline:3vw}
+.next-task,.shop-head,.shop-filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.next-task{margin:20px 0 26px;background:#154e84;color:white;padding:18px 24px;border-radius:20px;justify-content:space-between}
+.next-task small{font-size:13px;letter-spacing:1.4px;color:#aaeaff}
+.next-task strong{display:block;font:800 26px/1.2 Baloo}
+body .next-task .primary:not(.danger){background:#ffda59;color:#442600;box-shadow:0 4px #d58b2b}
+.sea-tasks .sea-grid{margin-top:10px}
+.solo.journey-dialog[open]{width:min(1120px,calc(100% - 20px));font-family:Nunito,sans-serif}
+.solo .journey-main{min-height:0;min-width:0;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.solo #adventure-content{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.solo .adventure-footer:not(:has(button)):has(p:empty){display:none}
+.solo .adventure-footer{justify-content:center;height:auto}
+.solo .adventure-status{max-width:100%;text-align:center}
+.solo .journey-top b{font:800 25px Baloo}
+.solo:has(.final-intro)[open]{max-width:800px;max-height:670px}
+.shop-head{padding:12px 18px;border-radius:18px;background:#def4ff}
+.shop-head>div:nth-child(2){flex:1;min-width:180px}
+.shop-head strong{color:#614218;background:#fff0b7;border-radius:30px;padding:9px 15px;white-space:nowrap}
+.shop-head h2,.shop-head p{margin:0}
+.shop-head p{font-size:15px}
+.preview-avatar{position:relative;width:68px;height:68px;margin:auto}
+.preview-avatar svg,.preview-avatar>*:first-child{width:100%;height:100%}
+.preview-avatar>span:last-child{position:absolute;bottom:-3px;right:-6px;font-size:30px;line-height:1}
+.shop-filters{margin:15px 0;gap:6px}
+.shop-filters button{padding:9px 14px;background:#e4eef6;border-radius:14px;color:#20405a;font-size:15px;font-weight:800}
+.shop-filters button[aria-pressed=true]{background:#135fa5;color:white}
+.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shop-grid>p{grid-column:1/-1;padding:20px}
+.shop-grid article{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 12px;background:linear-gradient(color-mix(in srgb,var(--paint) 28%,white),white);border:1px solid color-mix(in srgb,var(--paint) 56%,white);border-radius:18px;text-align:center}
+.shop-grid i{font:normal 40px/1.2 sans-serif}
+.shop-grid h3{font-size:17px;line-height:1.2}
+.shop-grid small{margin-bottom:4px}
+.shop-grid button{margin-top:auto;padding:7px 14px;min-height:36px;font-size:15px}
+body .shop-grid button.primary:disabled{background:#dae4ec;color:#44617a;box-shadow:none;opacity:1}
+.purchase{text-align:center;margin:5vh auto;max-width:470px;display:grid;gap:18px}
+.purchase .preview-avatar{width:125px;height:125px}
+.purchase .preview-avatar span:last-child{font-size:48px}
+@media(max-width:1220px){
+ .sea-header{padding:0 2vw}
+ .sea-links button{font-size:15px;padding:11px 8px}
+ .sea-stats{gap:8px;font-size:15px}
+ .sea-logo{font-size:22px;gap:6px}
+}
+@media(max-width:1060px){
+ :root{--sea-bar:106px}
+ .sea-header{grid-template-columns:1fr auto;grid-template-rows:55px 48px}
+ .sea-links{grid-area:2/1/3/3}
+ .sea-links button{padding:8px 12px;font-size:16px}
+}
+@media(max-width:740px),(max-aspect-ratio:1/1){
+ .sea-world .sea-isle{translate:none;background:linear-gradient(#e4fcff,#7be1f2)}
+ .sea-isle .landmark{bottom:28px;height:calc(100% - 27px)}
+ .sea-isle .sea-label{background:#fffef8}
+ .sea-world .sea-isle.now{border-color:#ffcc41}
+ .sea-header .sea-join{display:none}
+ .sea-map{min-height:448px}
+}
+@media(max-width:760px){
+ :root{--sea-bar:116px}
+ .sea-header{grid-template-rows:53px 59px}
+ .sea-links{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+ .sea-links button{flex-direction:column;font-size:clamp(10.5px,3vw,14px);gap:4px;padding:7px 0;border-radius:12px}
+ .sea-links .sea-icon{width:22px;height:22px}
+ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .shop-grid h3{font-size:15px}
+ .shop-head{padding:10px;gap:8px}
+ .shop-head p{font-size:13px}
+ .shop-filters button{font-size:13px;padding:9px 6px}
+ .solo #adventure-content[data-section=collection]{padding:10px}
+ .next-task{padding:14px;gap:9px}
+ .next-task strong{font-size:20px}
+ .next-task button.primary{font-size:14px;padding:10px}
 }

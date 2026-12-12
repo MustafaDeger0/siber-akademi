@@ -15,7 +15,7 @@ export function createApp(db,{production=process.env.NODE_ENV==='production',pub
  const html=readFileSync(new URL('./public/index.html',import.meta.url));
  const favicon=readFileSync(new URL('./public/favicon.svg',import.meta.url));
  const assets=new Map(['/app.css','/app.mjs','/worlds.mjs','/characters.mjs','/badge-art.mjs','/rewards-v3.css','/readability-v4.css','/screen-fit.css','/adventure.css','/adventure-data.mjs','/adventure-ui.mjs','/learning-rules.mjs','/challenge-content.mjs','/question-ui.mjs','/activities.css','/learning-lab-data.mjs','/learning-lab.css','/home.mjs','/home.css','/visual-data.mjs','/visual-scenes.mjs','/visual-activities.css','/account-ui.mjs','/journey-ux.css','/experience.css','/studio-data.mjs','/admin-studio.mjs','/studio-ui.mjs','/studio.css','/admin.mjs'].map(path=>[path,{body:readFileSync(new URL('./public'+path,import.meta.url)),type:path.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8'}]));
- for(const file of ['sea.mjs','icons.js','sea.css','deniz.webp','baloo-2-latin-wght-normal.woff2','baloo-2-latin-ext-wght-normal.woff2','nunito-latin-wght-normal.woff2','nunito-latin-ext-wght-normal.woff2']){
+ for(const file of ['sea.mjs','icons.js','sea.css','islands.mjs','baloo-2-latin-wght-normal.woff2','baloo-2-latin-ext-wght-normal.woff2','nunito-latin-wght-normal.woff2','nunito-latin-ext-wght-normal.woff2']){
   const types={woff2:'font/woff2',webp:'image/webp',css:'text/css; charset=utf-8',mjs:'text/javascript; charset=utf-8',js:'text/javascript; charset=utf-8'};
   assets.set('/'+file,{body:readFileSync(new URL('./public/'+file,import.meta.url)),type:types[file.split('.').at(-1)]});
  }
