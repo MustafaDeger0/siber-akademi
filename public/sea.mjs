@@ -1,3 +1,4 @@
+import {frameStyle} from './shop.mjs';
 import {scenery,ripples} from './islands.mjs';
 import {icons} from './icons.js';
 import {homeFeatures,nextDiscovery} from './home.mjs';
@@ -42,7 +43,7 @@ export function seaShell(player,view,content,xp){
  const page=view==='home'?'map':view;
  const accessory=items.find(i=>i.id===player?.adventure?.equipped)?.emoji||'';
  const member=`<div class="sea-stats"><span class="sea-xp">${symbol('star')}${xp} XP</span>
- <button class="sea-avatar" data-view="profile" aria-label="Profilim">${drawCharacter(player?.avatar||'fox')}<span class="equipped-charm">${accessory}</span></button></div>`;
+ <button class="sea-avatar" ${frameStyle(player?.adventure?.look?.frame)} data-view="profile" aria-label="Profilim">${drawCharacter(player?.avatar||'fox')}<span class="equipped-charm">${accessory}</span></button></div>`;
  const guest='<div class="sea-stats"><button data-login>Giriş yap</button><button class="sea-join" data-join>Hesap oluştur</button></div>';
  return `<div class="sea-shell ${player?'member-home':'guest-home'}">
  <div class="sea-header" role="banner"><button class="sea-logo" data-view="home"><i>${symbol('compass')}</i>Siber Akademi</button>

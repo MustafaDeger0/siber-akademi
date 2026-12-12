@@ -39,13 +39,13 @@ body{background:#e6f6ff;color:var(--ink)}
 .sea-meter{gap:12px;font-weight:1000;font-size:17px;margin-top:10px}
 .sea-meter progress{appearance:none;width:clamp(128px,12vw,210px);height:14px;border-radius:30px;border:3px solid white;background:#a2ccdc;box-shadow:0 2px 4px #25425426;overflow:hidden}
 .sea-meter progress::-webkit-progress-bar{background:#a2ccdc}
-.sea-meter progress::-webkit-progress-value{background:#0aa982;border-radius:20px}
-.sea-meter progress::-moz-progress-bar{background:#0aa982}
+.sea-meter progress::-webkit-progress-value{background:#0b5fa8;border-radius:20px}
+.sea-meter progress::-moz-progress-bar{background:#0b5fa8}
 .sea-isle{position:absolute;left:var(--x);top:var(--y);width:calc(var(--width)*.205);height:19%;translate:-50% -81%;align-items:flex-end}
 .sea-label{display:flex;align-items:center;white-space:nowrap;gap:8px;padding:6px 16px 6px 7px;border-radius:40px;background:#fffef8;box-shadow:0 4px 0 #133f6266,0 7px 18px #034b7844;font-size:clamp(15px,1.26vw,22px);transition:transform .18s}
 .sea-label i{width:1.75em;height:1.75em;background:#e2eff6;color:#425f7a;font-size:.96em;font-style:normal}
 .sea-label .sea-icon{width:1em;height:1em}
-.sea-isle.done i{color:white;background:#019c79}
+.sea-isle.done i{color:white;background:#095394}
 .now .sea-label{background:#ffd358;border:3px solid white;color:#512c06;box-shadow:0 4px #cd751e,0 7px 15px #16334d50}
 .sea-isle.now i{background:#fff6d6}
 .sea-bottom{position:absolute;bottom:4%;left:3%;right:3%;justify-content:space-between;pointer-events:none}
@@ -245,4 +245,55 @@ body .shop-grid button.primary:disabled{background:#dae4ec;color:#44617a;box-sha
  .next-task{padding:14px;gap:9px}
  .next-task strong{font-size:20px}
  .next-task button.primary{font-size:14px;padding:10px}
+}
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.market-heading strong{display:flex;align-items:center;gap:10px;font-size:15px}
+.market-heading b{padding:7px 14px;color:#774006;background:#fff1bb;border:2px solid #ffda64;border-radius:22px}
+.market .shop-head{background:#fff;border:1px solid #beddf7;justify-content:space-between;gap:18px;padding:16px 24px}
+.market .shop-head>div:nth-child(2){flex:0 1 auto}
+.market .shop-head p{color:#486481}
+.styled-user{display:inline-flex;align-items:center;gap:16px;min-width:0;max-width:100%}
+.styled-label{min-width:0;text-align:left;line-height:1.2;overflow-wrap:anywhere}
+.styled-label b{font:800 20px/1.1 Baloo,Nunito,sans-serif}
+.styled-label>span{display:block;font-weight:900;font-size:14px}
+.styled-face,.frame-demo{display:inline-grid;place-items:center;position:relative;border-radius:50%;background:#eff7ff;width:48px;height:48px;flex:none}
+.styled-face[style],.frame-demo[style],.sea-header .sea-avatar[style]{box-shadow:0 0 0 3px var(--ring),0 0 0 6px var(--shine),0 4px 10px #14385542;border:2px solid white}
+.styled-face i{position:absolute;right:-8px;bottom:-5px;font-size:20px;font-style:normal}
+.styled-face svg,.frame-demo svg,.league-person .styled-face svg{width:100%;height:100%;border-radius:50%}
+.league-person .styled-face,.profile-card .styled-face{width:36px;height:36px;margin:5px}
+.league-person .styled-label b{font-size:17px}
+.league-person .styled-label{white-space:normal}
+.shop-status:not(:empty){margin-top:12px;background:#cee8ff;color:#14477b;padding:10px 15px;border-radius:12px}
+.market .shop-grid article{background:linear-gradient(color-mix(in srgb,var(--paint) 16%,white),white 75%);padding:14px;gap:5px;border-radius:22px;box-shadow:0 4px #12487910}
+.market .shop-grid i{display:grid;height:68px;place-items:center;color:var(--paint);font:800 42px/1 Baloo,Nunito,sans-serif}
+.market .shop-grid h3{font:800 21px/1.15 Baloo,Nunito,sans-serif}
+.market .shop-grid small{font-size:14px;color:#49637d;margin:0}
+.market .shop-grid strong{color:#114f86}
+.market .shop-grid button{width:100%;min-height:41px;border-radius:14px;margin-top:5px}
+.title-demo{background:white;border:2px solid currentColor;border-radius:25px;font:900 15px/1.15 Nunito;padding:7px 9px}
+.market .purchase{padding:34px 22px;border:1px solid #bfd8ee;background:white;border-radius:24px;box-shadow:0 5px #14517815;justify-items:center}
+.market .purchase h2{margin:0}
+.market .purchase .styled-face{width:76px;height:76px}
+.market .purchase button{margin:4px}
+.market button:disabled{opacity:.55}
+@media(max-width:940px){.market .shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .market .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .market .shop-grid article{padding:10px 6px}
+ .market .shop-grid h3{font-size:17px}
+ .market .shop-grid small,.title-demo{font-size:12px}
+ .market .shop-head{padding:12px 16px;gap:10px}
+ .market .shop-head p{font-size:13px}
+ .market .shop-head>div>b{font-size:14px}
+ .market-heading strong{font-size:12px;gap:4px}
+ .market-heading b{padding:6px 8px}
+ .market .purchase{padding:24px 10px}
+ .market .purchase .styled-face{width:50px;height:50px}
+ .market .shop-filters button{font-size:13px;padding:10px 9px}
+}
+.sea-tasks .sea-grid i{background:#dceeff;color:#175eaa}
+@media(max-width:400px){
+ .sea-header .sea-logo{font-size:clamp(16px,5vw,20px);gap:4px;white-space:nowrap}
+ .sea-header .sea-stats{gap:9px;font-size:13px;padding-right:5px}
+ .sea-header .sea-xp{padding:5px 6px;gap:3px}
 }

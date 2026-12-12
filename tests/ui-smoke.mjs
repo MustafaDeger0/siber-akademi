@@ -89,20 +89,35 @@ try{
  console.log('Sequential map locks and all four new activity widgets passed');
 
  await openFeature('story');await page.locator('#adventure-content').waitFor();await tab('story');await page.locator('[data-path="social"]').click();await page.locator('[data-path="social"][aria-pressed="true"]').waitFor();
- await tab('final');assert.equal(await page.locator('#start-final').isDisabled(),true);await tab('collection');assert.equal(await page.locator('[data-buy="compass"]').isEnabled(),true);
- await page.locator('#close-adventure').click();
+ await tab('final');assert.equal(await page.locator('#start-final').isDisabled(),true);await tab('collection');assert.equal(await page.locator('dialog[open]').count(),0);
+ await page.locator('[data-buy="shield"]').click();assert.ok(await page.locator('#shop-confirm').isDisabled());
  const d=fresh();d.total=1200;for(const [id,list] of Object.entries(answers)){d.done.push(id);for(let i=0;i<list.length;i++)d.claimed.push(id+':'+i);}d.adventure={path:'social',introduced:true};
  await db.prepare('UPDATE players SET document=?,xp=?,completed=6 WHERE username=?').bind(JSON.stringify(d),1200,'UI_Kasif').run();
  await page.reload();await waitReady();await page.locator('.sea-start[data-home-feature="final"]').click();
  await page.locator('#start-final').waitFor();
  assert.equal(await page.locator('.journey-menu,.adventure-tabs,.collection-secondary').count(),0);
  await shot('map-final');await page.locator('#close-adventure').click();
- await tab('collection');await shot('shop');
+ await tab('collection');await shot('shop');assert.equal(await page.locator('.shop-grid article').count(),24);
+ assert.equal(await page.locator('dialog[open]').count(),0);
+ await page.locator('[data-filter="frame"]').click();await shot('frames');
  await page.setViewportSize({width:320,height:568});
  await page.locator('[data-filter="ready"]').click();
- assert.equal(await page.locator('.shop-grid article').count(),8);
- assert.ok(await page.locator('#adventure-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+ assert.equal(await page.locator('.shop-grid article').count(),24);
+ assert.ok(await page.locator('.market').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
  await shot('mobile-shop');await page.setViewportSize({width:1536,height:698});await page.locator('[data-buy="compass"]').click();await page.locator('#shop-back').click();await page.locator('[data-buy="compass"]').click();await page.locator('#shop-confirm').click();await page.locator('[data-equip="compass"]').click();await page.locator('.equipped-charm').filter({hasText:'🧭'}).waitFor();await shot('collection');
+ for(const [category,id] of [['ink','berry'],['frame','surf'],['title','pilot']]){
+  await page.locator('[data-filter="'+category+'"]').click();
+  await page.locator('[data-buy="'+id+'"]').click();
+  await page.locator('#shop-confirm').click();
+  await page.locator('[data-equip="'+id+'"]').click();
+  await page.locator('[data-equip="'+id+'"]').filter({hasText:'Çıkar'}).waitFor();
+ }
+ await shot('outfit');
+ assert.match(await page.locator('.market-heading').innerText(),/435 XP/);
+ await page.reload();await waitReady();await page.locator('[data-view="league"]').click();
+ await page.locator('.league-person .styled-face[style]').waitFor();
+ assert.match(await page.locator('.league-person').first().innerText(),/Rota Kaptanı/);
+ await shot('styled-league');
  await tab('team');await page.locator('#create-crew').click();await page.locator('[data-team-mode="members"]').click();await page.locator('.crew-code').waitFor();const code=(await page.locator('.crew-code').innerText()).trim();const companion=fresh();companion.claimed=['message:0'];companion.total=30;
  await db.prepare('INSERT INTO players (id,username,username_key,avatar,xp,completed,document,version,created_at) VALUES (?,?,?,?,30,0,?,0,?)').bind('test-friend','UI_Dost','UI_Dost'.toLocaleLowerCase('tr-TR'),'cat',JSON.stringify(companion),Date.now()).run();await crewAction(db,'test-friend',{type:'join',code},'2026-11-25');
  await tab('story');await tab('team');await page.locator('[data-thanks="UI_Dost"]').waitFor();await page.locator('#gift-form select[name="item"]').selectOption('compass');await page.locator('#gift-form select[name="to"]').selectOption('UI_Dost');await page.locator('#gift-form button').click();await page.locator('#confirm-social').click();await page.locator('#gift-form').waitFor();

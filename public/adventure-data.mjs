@@ -10,15 +10,42 @@ export const chapters=[
  {at:4,title:'Kalkanın şekilleniyor',text:'Dört ışık birleşti. Arkadaşına bir ipucunu anlatmak da öğrenmenin parçası. Son adalarda bildiklerini yeni durumlarda uygula.'},
  {at:6,title:'Sis Bulutu ile son karşılaşma',text:'Altı ışık tamamlandı! Finalde karışık durumları çözerek adaların Ortak Kalkanı’nı çalıştır. Takılırsan ipucuna bakıp yeniden deneyebilirsin.'}
 ];
+export const slots=['accessory','frame','ink','title'];
+export function outfit(a={}){
+ const result={};
+ for(const id of [a.equipped,a.frame,a.ink,a.title]){
+  const item=items.find(i=>i.id===id);
+  if(item&&a.inventory?.includes(id))result[item.slot]=id;
+ }
+ return result;
+}
 export const items=[
- {id:'compass',name:'Merak Pusulası',emoji:'🧭',cost:15,unlock:0,description:'Yeni yollar arayan kaşifin simgesi.',color:'#e1b867'},
- {id:'lantern',name:'İpucu Feneri',emoji:'🏮',cost:20,unlock:1,description:'Mesajlardaki küçük ayrıntıları hatırlatır.',color:'#edaa73'},
- {id:'key',name:'Ay Anahtarı',emoji:'🗝️',cost:25,unlock:2,description:'Hesabının anahtarı yalnızca sende.',color:'#a59add'},
- {id:'seed',name:'Gizlilik Tohumu',emoji:'🌱',cost:25,unlock:2,description:'Paylaştıkça değil, özen gösterdikçe büyür.',color:'#7cb99c'},
- {id:'boat',name:'Bulut Yelkenlisi',emoji:'⛵',cost:35,unlock:3,description:'Dijital denizlerde kendi rotanı çiz.',color:'#7eb4ca'},
- {id:'telescope',name:'Yıldız Dürbünü',emoji:'🔭',cost:40,unlock:4,description:'İlk gördüğünle yetinme; kaynağı araştır.',color:'#8faad4'},
- {id:'crown',name:'Dostluk Tacı',emoji:'👑',cost:45,unlock:5,description:'Birlikte öğrenen ekibin renkli hatırası.',color:'#e1b867'},
- {id:'shield',name:'Işık Kalkanı',emoji:'🛡️',cost:50,unlock:6,description:'Altı becerinin birleştiği özel koleksiyon parçası.',color:'#71bca2'}
+ {id:'compass',name:'Merak Pusulası',emoji:'🧭',slot:'accessory',cost:150,unlock:1,description:'Yeni yollar arayan kaşifin simgesi.',color:'#e1b867'},
+ {id:'lantern',name:'İpucu Feneri',emoji:'🏮',slot:'accessory',cost:195,unlock:1,description:'Mesajlardaki küçük ayrıntıları hatırlatır.',color:'#edaa73'},
+ {id:'key',name:'Ay Anahtarı',emoji:'🗝️',slot:'accessory',cost:240,unlock:2,description:'Hesabının anahtarı yalnızca sende.',color:'#a59add'},
+ {id:'seed',name:'Gizlilik Tohumu',emoji:'🌱',slot:'accessory',cost:250,unlock:2,description:'Paylaştıkça değil, özen gösterdikçe büyür.',color:'#7cb99c'},
+ {id:'boat',name:'Bulut Yelkenlisi',emoji:'⛵',slot:'accessory',cost:300,unlock:3,description:'Dijital denizlerde kendi rotanı çiz.',color:'#7eb4ca'},
+ {id:'telescope',name:'Yıldız Dürbünü',emoji:'🔭',slot:'accessory',cost:360,unlock:4,description:'İlk gördüğünle yetinme; kaynağı araştır.',color:'#8faad4'},
+ {id:'crown',name:'Dostluk Tacı',emoji:'👑',slot:'accessory',cost:430,unlock:5,description:'Birlikte öğrenen ekibin renkli hatırası.',color:'#e1b867'},
+ {id:'shield',name:'Işık Kalkanı',emoji:'🛡️',slot:'accessory',cost:540,unlock:6,description:'Altı becerinin birleştiği özel koleksiyon parçası.',color:'#71bca2'},
+ ...[
+  ['frame','surf','Dalga','#208ad9',160,1,'#93e5ff'],
+  ['frame','nebula','Bulutsu','#7847dc',230,2,'#ffabe4'],
+  ['frame','flare','Gün Batımı','#d74430',320,3,'#ffcd45'],
+  ['frame','night','Gece Mavisi','#122961',390,4,'#5187fd'],
+  ['frame','solar','Altın Taç','#ba7100',500,6,'#fff29a'],
+  ['ink','indigo','Çivit','#4149b7',150,1],
+  ['ink','berry','Vişne','#a32257',180,1],
+  ['ink','ocean','Okyanus','#006aa6',210,2],
+  ['ink','iris','Menekşe','#8332bb',270,3],
+  ['ink','lava','Lav','#bc3814',330,4],
+  ['title','scout','Ada Kaşifi','#1667ab',175,1],
+  ['title','sleuth','İpucu Avcısı','#8b4194',220,2],
+  ['title','pilot','Rota Kaptanı','#3454b8',275,3],
+  ['title','sage','Bilgi Ustası','#a33365',340,4],
+  ['title','guardian','Dijital Koruyucu','#9c4f1a',400,5],
+  ['title','legend','Adalar Efsanesi','#7146ae',550,6]
+ ].map(([slot,id,name,color,cost,unlock,accent])=>({id,slot,name,color,cost,unlock,accent,emoji:{frame:'◉',ink:'Aa',title:'✦'}[slot]}))
 ];
 export const objectives={
  message:'Acele ettiren mesajın ipuçlarını bul; göndereni bağımsız bir kanaldan doğrula.',
