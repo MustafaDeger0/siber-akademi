@@ -25,7 +25,7 @@ const activityStamps={
  quests:['#f6c25e','M60 29l9 20 21 3-16 15 4 21-18-10-18 10 4-21-16-15 21-3Z'],
  first:['#f0ad62','M43 75 77 41m-24 0h24v24'],
  recall:['#8ab6dc','M38 56a23 23 0 1 1 3 21m-3-37v17h17'],
- partners:['#e9a8a1','M37 60l12-12q8-6 15 1l14 14m-40 1 16 15 10-7m-4-15 13 12 10-10'],
+ 'daily-life':['#95cfff','M33 57l27-22 27 22M40 54v30h40V54M49 65l8 8 14-16'],
  shield:['#8bc8ac','M60 35l23 9v17q0 16-23 29-23-13-23-29V44Zm-10 27 8 8 14-18']
 };
 export function drawBadge(id,locked=false){

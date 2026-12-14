@@ -42,7 +42,7 @@ Giriş oturumu HttpOnly, üretimde Secure ve SameSite=Strict çereziyle 8 saat s
 
 ## Yeni macera özellikleri
 
-Görevler bölümünde ada hikâyesi, keşif yolu, tekrar, görsel görevler, atölye, takım ve final bulunur. Mağaza, Rozetlerim ve Sıralama üst menüden açılır. [Ders ilkeleriyle eşleştirme](GAMIFICATION.md).
+Görevler bölümünde özel görevler, günlük hayat etkinlikleri, tekrar, görsel görevler ve atölye bulunur. Mağaza, Rozetlerim ve Sıralama üst menüden açılır. [Ders ilkeleriyle eşleştirme](GAMIFICATION.md).
 
 `npm test` sunucu, oyun, yetkilendirme, final ve hediye aktarımının testlerini çalıştırır. Playwright ve Chrome bulunan bir geliştirme ortamında `node tests/ui-smoke.mjs` arayüz akışlarını bellek içi veritabanıyla kontrol eder; canlı oyuncu verisine bağlanmaz. Gerekirse ilk argümanda Playwright modülünün dosya URL'si verilebilir. Görseller geçici klasöre yazılır; çıktı klasörü `UI_OUTPUT_DIR` ile seçilebilir.
 
@@ -57,7 +57,7 @@ Adalar 1–6 sırasında açılır. Beş kararı öğrenip adanın turunu tamaml
 
 ## Öğrenme atölyesi
 
-Görevler → Tekrar yap ekranı, son yanıtlara göre destek önerisi ve zamanlı hatırlama planını gösterir. Görsel görevlerde hesap ayarları ve kanıt işaretleme simülasyonları vardır. Takım görevleri ortak görevinde üyelerin ayrı parçaları çözmesi ve birleşen planı onaylaması gerekir. Bu etkinlikler XP kazandırmaz veya düşürmez. Yönetim panelindeki öğrenme gözlemi alanı, öğrenciye geri bildirim iletir. Ayrıntılar GAMIFICATION.md dosyasındadır.
+Görevler → Tekrar yap ekranı, son yanıtlara göre destek önerisi ve zamanlı hatırlama planını gösterir. Görsel görevlerde hesap ayarları ve kanıt işaretleme simülasyonları vardır. Bu etkinlikler XP kazandırmaz veya düşürmez. Yönetim panelindeki öğrenme gözlemi alanı, öğrenciye geri bildirim iletir. Ayrıntılar GAMIFICATION.md dosyasındadır.
 
 ## Karşılama ve ana sayfa
 
@@ -75,4 +75,4 @@ Görseller uygulamanın mevcut çizim diliyle SVG olarak hazırlanır; fotoğraf
 
 Haritada sıradaki ada işaretlenir. Soru işareti tanıtımı açar. Profilde seviye ve sonraki hedef, mağazada harcanabilir XP görünür. 24 ürün 150–550 XP karşılığında alınır. Ürünler bir ila altı adada ustalık gerektirir. Harcama toplam XP’yi veya sıralamayı değiştirmez.
 
-Giriş üst menüde, çıkış profil ekranındadır. Maceraya başla ile hesap oluşturulur. Profilde takma ad değişirse sonraki girişte yeni takma ad kullanılır. Şifre özeti veya oturum anahtarı oyuncu, takım ve yönetim listelerine gönderilmez. Yeni tablolar mevcut verileri silmeden oluşturulur.
+Giriş üst menüde, çıkış profil ekranındadır. Maceraya başla ile hesap oluşturulur. Profilde takma ad değişirse sonraki girişte yeni takma ad kullanılır. Şifre özeti veya oturum anahtarı oyuncu ve yönetim listelerine gönderilmez. Yeni tablolar mevcut verileri silmeden oluşturulur.

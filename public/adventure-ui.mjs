@@ -1,14 +1,12 @@
 import {realmArt} from './visual-scenes.mjs';
-import {questionMarkup,initialResponse,readyResponse,bindQuestion} from './question-ui.mjs';
 import {questProgress,workshopTasks,workshops} from './expeditions.mjs';
 import {drawBadge} from './badge-art.mjs';
-import {items,objectives,finalQuestions} from './adventure-data.mjs';
+import {finalQuestions} from './adventure-data.mjs';
 import {worlds} from './worlds.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createAdventureUI(ctx){
  const {getPlayer,setPlayer,api,modal,icon,portrait,render,onWorld,onFinal,onLearning,onLeague,onHome,onMap,onStudio}=ctx;
- let tab='story',transferPageIndex=0,page=0,crew=null,loading=false,error='',working=false,confirmation=null;
- let teamMode='project',projectChoice=null,projectKey='';
+ let tab='story',transferPageIndex=0,error='',working=false;
  const $=s=>modal.querySelector(s),av=()=>getPlayer().adventure||{};
  const progress=w=>w.questions.filter((_,i)=>getPlayer().rewards.claimed.includes(w.id+':'+i)&&!getPlayer().state.review?.includes(w.id+':'+i)).length;
  const actions=async(fn,success)=>{if(working)return;working=true;error='';draw();try{await fn();if(success)error=success;}catch(e){error=e.message;}finally{working=false;render();draw();}};
@@ -31,15 +29,6 @@ export function createAdventureUI(ctx){
     <button class="secondary" data-transfer="${task.id}" ${!unlocked||working?'disabled':''}>${!unlocked?'Kilitli':!c.next?'Tekrar çöz':c.count?'Devam et':'Başla'}</button></article>`;
   }).join('')}</div>`;
  }
- function team(){
-  if(loading)return '<p class="center-message">Takımın geliyor…</p>';
-  if(confirmation)return `<section class="gift-confirm"><h2>${confirmation.type==='leave'?'Takımından ayrılsın mı?':confirmation.type==='thanks'?'Arkadaşına teşekkür et':'Bir parçanı hediye et'}</h2><p>${confirmation.type==='leave'?'XP, rozet ve koleksiyonun sende kalır.':confirmation.type==='thanks'?`Bir ipucunu birlikte konuştuğun ${esc(confirmation.to)} için “Yol Gösterici” teşekkürü gönderilecek. Bu işlem XP kazandırmaz.`:`${esc(items.find(i=>i.id===confirmation.item)?.name)} çantandan çıkıp ${esc(confirmation.to)} adlı takım arkadaşına geçecek.`}</p><div class="reward-actions"><button class="secondary" id="cancel-social">Vazgeç</button><button class="primary" id="confirm-social" ${working?'disabled':''}>${working?'Kaydediliyor…':'Onayla'}</button></div></section>`;
-  if(!crew)return `<section class="team-welcome"><div class="team-art" aria-hidden="true">🧩</div><h2>Birlikte düşün, birlikte güçlen.</h2><p>Aynı sınıftaki arkadaşlarınla en fazla 8 kişilik bir takım kur. Bir ipucunu konuşun, birbirinize teşekkür edin ve ortak hedefi tamamlayın.</p><button class="primary" id="create-crew" ${working?'disabled':''}>Yeni takım kur</button><form id="join-crew"><label for="crew-code">Arkadaşının takım kodu</label><div><input id="crew-code" maxlength="8" minlength="8" pattern="[A-Fa-f0-9]{8}" required autocomplete="off" placeholder="8 karakterli kod"><button class="secondary" ${working?'disabled':''}>Katıl</button></div></form><small>Kodu yalnızca tanıdığın arkadaşlarınla paylaş. Gerçek ad, adres veya iletişim bilgisi gerekmez.</small></section>`;
-  if(teamMode==='project')return projectPage();
-  const a=av(),others=crew.members.filter(p=>!p.isMe),maxPages=Math.max(1,Math.ceil(crew.members.length/4));page=Math.min(page,maxPages-1);
-  return `<div class="team-switch"><button class="secondary" data-team-mode="project">Ortak görev</button><button class="secondary" id="refresh-crew">Yenile</button></div><div class="team-top"><div><h2>Işık Takımı</h2><p>Takım kodun: <strong class="crew-code">${crew.code}</strong> · ${crew.members.length} / 8 kaşif</p></div><button class="text-button" id="leave-crew">Takımdan ayrıl</button></div><section class="team-goal"><div><b>Birlikte 15 karar keşfedin</b><span>${crew.goal.count} / 15 · En az 2 takım arkadaşı</span><progress max="15" value="${Math.min(15,crew.goal.count)}" aria-label="Takım hedefi"></progress></div><button class="${a.teamReward?'secondary':'primary'}" id="claim-team" ${!crew.goal.ready||a.teamReward||working?'disabled':''}>${a.teamReward?'20 mağaza XP’si kazanıldı':'+20 mağaza XP’si'}</button></section><div class="crew-members">${crew.members.slice(page*4,(page+1)*4).map(p=>`<article>${portrait(p.avatar)}<span><b>${esc(p.username)} ${p.isMe?'(sen)':''}</b><small>${p.learned} karar · ${p.thanks} teşekkür</small></span>${p.isMe?'':`<button class="secondary" data-thanks="${esc(p.username)}" ${working?'disabled':''}>Teşekkür et</button>`}</article>`).join('')}</div>${maxPages>1?`<div class="adventure-pagination"><button class="secondary" id="members-prev" ${page===0?'disabled':''}>←</button><span>${page+1} / ${maxPages}</span><button class="secondary" id="members-next" ${page===maxPages-1?'disabled':''}>→</button></div>`:''}<form id="gift-form" class="gift-form"><label>Koleksiyondan hediye<select name="item" required><option value="">Bir parça seç</option>${items.filter(i=>a.inventory?.includes(i.id)).map(i=>`<option value="${i.id}">${i.emoji} ${i.name}</option>`).join('')}</select></label><label>Takım arkadaşın<select name="to" required><option value="">Bir arkadaş seç</option>${others.map(p=>`<option value="${esc(p.username)}">${esc(p.username)}</option>`).join('')}</select></label><button class="primary" ${!others.length||!a.inventory?.length||working?'disabled':''}>Hediyeyi hazırla</button></form><p class="adventure-note">Teşekkür rozetini arkadaşların verir. Takım hedefi ödülü hesap başına bir kez kazanılır; hediyeler XP kazandırmaz.</p>`;
- }
- function projectPage(){const p=crew.project,q=p.mine.question,key=q.id+':'+crew.code;if(projectKey!==key){projectChoice=initialResponse(q);projectKey=key;}return '<div class="team-switch"><button class="secondary" data-team-mode="members">Arkadaşlar ve paylaşım</button><button class="secondary" id="refresh-crew">Yenile</button></div><h2>'+esc(p.title)+'</h2><p>Takım kodu: <b>'+crew.code+'</b> · Her üye kendi görevini çözer, ardından ortak planı onaylar.</p><div class="project-members">'+p.members.map(m=>'<span>'+esc(m.username)+' · '+esc(m.role)+' '+(m.approved?'✓ Onayladı':m.contributed?'✓ Çözdü':'· Bekleniyor')+'</span>').join('')+'</div>'+(!p.ready?'<p>Ortak çözüm için en az iki kişi gerekli. Arkadaşlar ve paylaşım bölümünden kodunu paylaş.</p>':p.complete?'<section class="learning-coach"><h3>Ortak planınız hazır! 🤝</h3><p>Her üye çözümün bir parçasını oluşturdu ve planı onayladı. Bu başarı beceri kaydınıza eklendi.</p></section>':!p.mine.contributed?'<section class="project-task"><h3>'+esc(p.mine.role)+' · '+esc(q.title)+'</h3><p>'+esc(q.text)+'</p><b>'+esc(q.ask)+'</b><details><summary>İpucu</summary><p>'+esc(q.hint)+'</p></details><div id="project-question">'+questionMarkup(q,projectChoice,working)+'</div><button class="primary" id="contribute-project" '+(working||!readyResponse(q,projectChoice)?'disabled':'')+'>Görev parçamı tamamla</button></section>':p.allContributed?'<section><h3>Birleştirdiğiniz planı incele</h3><ol>'+p.plan.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><button class="primary" id="approve-project" '+(working||p.mine.approved?'disabled':'')+'>'+(p.mine.approved?'Onayladın · Arkadaşların bekleniyor':'Ortak planı onaylıyorum')+'</button></section>':'<p>Görev parçan hazır. Diğer üyeler bitirdiğinde ortak plan açılacak. Yenile ile durumu kontrol edebilirsin.</p>');}
  function progressPage(){
   const learning=getPlayer().learning;
   const topics={message:'Şüpheli mesajlar',account:'Güvenli parolalar',privacy:'Kişisel bilgiler',kindness:'İnternette saygı',truth:'Bilgiyi doğrulama',gaming:'Güvenli oyun'};
@@ -61,8 +50,8 @@ export function createAdventureUI(ctx){
   return `<div class="quest-intro"><b>${done.size}/4 tamamlandı</b> · ${group.tag}. İstediğin karttan başla.</div><div class="quest-grid">${workshopTasks.filter(t=>t.group===group.id).map((t,i)=>`<article class="quest-card workshop-card"><span class="work-step">${done.has(t.id)?'✓':i+1}</span><div><h3>${t.title}</h3><p>${t.text}</p></div><button class="secondary" data-transfer="${t.id}" ${working?'disabled':''}>${done.has(t.id)?'Tekrar çöz':'Başla'}</button></article>`).join('')}</div>`;
  }
  function draw(){
-  const p=getPlayer(),labels={quests:'Özel görevler',story:'Ada hikâyesi',transfer:'Görsel görevler',progress:'Tekrar yap',team:'Takım görevleri',final:'Final görevi'};
-  const pages={quests:questPage,story,transfer:transferPage,team,progress:progressPage,final:finalPage};
+  const p=getPlayer(),labels={quests:'Özel görevler',story:'Ada hikâyesi',transfer:'Görsel görevler',progress:'Tekrar yap',final:'Final görevi'};
+  const pages={quests:questPage,story,transfer:transferPage,progress:progressPage,final:finalPage};
   const group=workshops.find(w=>w.id===tab);
   const title=group?.title||labels[tab],body=group?workshopPage(group):pages[tab]();
   const scroll=$('#adventure-content')?.scrollTop||0;
@@ -77,27 +66,11 @@ export function createAdventureUI(ctx){
 
  modal.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>startLearning({type:'review-start',mission:b.dataset.review},'review'));
  modal.querySelectorAll('[data-transfer]').forEach(b=>b.onclick=()=>startLearning({type:'transfer-start',item:b.dataset.transfer},'transfer'));
-
-
-
-  if($('#members-prev'))$('#members-prev').onclick=()=>{page--;draw();};if($('#members-next'))$('#members-next').onclick=()=>{page++;draw();};
   modal.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>onWorld(b.dataset.skill));if($('#personal-league'))$('#personal-league').onclick=()=>{modal.close();onLeague();};
-  const social=body=>actions(async()=>{const r=await api('/api/crew',{...body,requestId:crypto.randomUUID()});crew=r.crew;setPlayer(r.player);confirmation=null;},'Takımın güncellendi.');
-  modal.querySelectorAll('[data-team-mode]').forEach(b=>b.onclick=()=>{teamMode=b.dataset.teamMode;draw();});
-  if($('#refresh-crew'))$('#refresh-crew').onclick=()=>open('team');
-  if($('#project-question'))bindQuestion($('#project-question'),crew.project.mine.question,{get:()=>projectChoice,set:v=>{projectChoice=v;},repaint:draw,submitReady:()=>{$('#contribute-project').disabled=working||!readyResponse(crew.project.mine.question,projectChoice);}});
-  if($('#contribute-project'))$('#contribute-project').onclick=()=>social({type:'project-contribute',option:projectChoice});
-  if($('#approve-project'))$('#approve-project').onclick=()=>social({type:'project-approve'});
-  if($('#create-crew'))$('#create-crew').onclick=()=>social({type:'create'});
-  if($('#join-crew'))$('#join-crew').onsubmit=e=>{e.preventDefault();social({type:'join',code:$('#crew-code').value});};
-  if($('#leave-crew'))$('#leave-crew').onclick=()=>{confirmation={type:'leave'};draw();};if($('#claim-team'))$('#claim-team').onclick=()=>social({type:'claim'});
-  modal.querySelectorAll('[data-thanks]').forEach(b=>b.onclick=()=>{confirmation={type:'thanks',to:b.dataset.thanks};draw();});
-  if($('#gift-form'))$('#gift-form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);confirmation={type:'gift',item:f.get('item'),to:f.get('to')};draw();};
-  if($('#cancel-social'))$('#cancel-social').onclick=()=>{confirmation=null;draw();};if($('#confirm-social'))$('#confirm-social').onclick=()=>social(confirmation);
   if($('#start-final'))$('#start-final').onclick=async()=>{if(working)return;working=true;draw();try{const r=await game({type:'final-start'});working=false;render();onFinal(r.player.adventure.final);}catch(e){working=false;error=e.message;draw();}};
   // Final opening replaces this dialog with the quiz; avoid drawing over it.
  }
- async function open(next='map'){if(next==='map'){onMap();return;}tab=next;page=0;confirmation=null;error='';loading=next==='team';draw();if(!modal.open)modal.showModal();if(next==='team'){try{const r=await api('/api/crew');crew=r.crew;setPlayer(r.player);}catch(e){error=e.message;}finally{loading=false;if(tab==='team'&&modal.open&&$('#adventure-content'))draw();}}else if(!av().introduced){try{await game({type:'intro'});render();}catch{}}}
+ async function open(next='map'){if(next==='map'){onMap();return;}tab=next;error='';draw();if(!modal.open)modal.showModal();if(!av().introduced){try{await game({type:'intro'});render();}catch{}}}
  async function finishFinal(runId){await game({type:'final-complete',runId});render();await open('final');}
  function practiceReward(world){modal.className='reward-dialog';modal.innerHTML=`<div class="modal-top"><b>Isınma turu tamamlandı</b><button class="close-button" id="practice-close" aria-label="Isınma sonucunu kapat">${icon('close')}</button></div><div class="reward-screen">${portrait(getPlayer().avatar)}<h2>Artık biraz daha hazırsın!</h2><p>Bu turda ipuçlarını denedin. XP, rozet ve kayıtlı keşif ilerlemen değişmedi.</p><div class="reward-actions"><button class="primary" id="practice-real">${world.name} keşfine dön →</button></div></div>`;$('#practice-close').onclick=()=>modal.close();$('#practice-real').onclick=()=>onWorld(world.id);}
  return {open,finishFinal,practiceReward,finishLearning:async kind=>{

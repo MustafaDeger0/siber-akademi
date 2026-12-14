@@ -12,8 +12,6 @@ Kaynak: Selay Arkün Kocadere, **BTÖ 422 Eğitsel Bilgisayar Oyunları Tasarım
 | İçerik açma (s.27–28) | Yeni hikâye bölümleri ve koleksiyon eşyaları ustalıkla açılır; final altı adanın güncel ustalığını gerektirir. Her ada, önceki bütün adalar tamamlandıktan sonra açılır. Kilit, ısınma turları ve kaydedilmiş eski oturumlar için de sunucuda denetlenir. |
 | Puan, seviye, statü ve lider tablosu (s.19–21,26–30) | Sunucuda hesaplanan XP, seviyeler, ortak kaşifler ligi; kişisel beceri ilerlemesi ayrıca gösterilir. |
 | Koleksiyon ve alışveriş (s.21,27–28) | 8 aksesuar, 5 çerçeve, 5 isim rengi ve 6 unvan. 150–550 XP ve ada koşulu gerekir. Harcanabilir bakiye azalır, toplam XP korunur. Ürünler yalnızca görünümü değiştirir. |
-| Takım, işbirliği ve hediye (s.28,30) | İsteğe bağlı, kodla katılınan en fazla sekiz kişilik takımlar; en az iki üyeyle toplam 15 öğrenilmiş karar hedefi; tek seferlik 20 mağaza XP’si ödülü; sahip olunan eşyayı takım arkadaşına devretme. |
-| Hediye edilen mentor rozeti (s.28) | Takım arkadaşının teşekkürüyle alınan Yol Gösterici unvanı. Teşekkür, öğretmen tarafından doğrulanmış akademik başarı olarak sunulmaz; XP vermez ve aynı kişiye günde bir kez gönderilir. |
 | Bölüm sonu canavarı / final (s.21) | Sis Bulutu finali: 6 yeni bütünleştirici soru, en az 5 doğru, Kalkan Muhafızı unvanı ve hesap başına bir kez +90 XP. Yanlış final cevapları puan düşürmez. |
 | Görünür ilerleme ve dönüt (s.26–27,32) | Işık parçaları, beceri çubukları, anlık açıklama, konfeti, kazanım ve eksik karar listeleri. |
 
@@ -21,11 +19,10 @@ Kaynak: Selay Arkün Kocadere, **BTÖ 422 Eğitsel Bilgisayar Oyunları Tasarım
 
 Yanlış cevapta XP kesilmez; açıklama ve yeniden deneme desteklenir. Ana görevlerde yeni doğru cevap ödülleri korunur. Uyarlanan tekrar ve uygulama görevleri puansızdır. Kullanıcı adı, avatar, geçmiş XP, rozet ve soru ödülleri korunur. Final ve koleksiyon harcamaları sunucuda doğrulanır; istemcinin gönderdiği puan veya bakiye dikkate alınmaz.
 
-Takımda gerçek ad veya iletişim bilgisi istenmez. Açık sohbet ve dış mesajlaşma yerine yapılandırılmış teşekkür, ortak hedef ve hediye akışları kullanılır. Öğrenci oturum anahtarları ekip yanıtlarında paylaşılmaz. Hediye aktarımı işlem bütünlüğüyle yapılır; aynı işlem tekrar gönderildiğinde çift aktarım oluşmaz.
 
 ## Ekran düzeni
 
-Profil, eski karşılama sayfasını yeniden kullanmaz. Masaüstünde ekran yüksekliğine göre başlık, profil formu ve sıfırlama alanı ayrı satırlara yerleşir. Maceram penceresi Hikâyem, Uygula, Takımım, Becerilerim ve Final sekmelerinden oluşur. Koleksiyon ve takım üyeleri sayfalanır. Küçük ekranlarda veya büyütülmüş yazılarda içeriği kesmek yerine kaydırma kullanılabilir.
+Profil, eski karşılama sayfasını yeniden kullanmaz. Masaüstünde ekran yüksekliğine göre başlık, profil formu ve sıfırlama alanı ayrı satırlara yerleşir. Ada hikâyesi profilden açılır. Küçük ekranlarda veya büyütülmüş yazılarda içeriği kesmek yerine kaydırma kullanılabilir.
 
 ## Öğrenme odaklı iyileştirmeler
 
@@ -33,8 +30,7 @@ Profil, eski karşılama sayfasını yeniden kullanmaz. Masaüstünde ekran yük
 - Son altı yanıtın en az ikisinde hata varsa destekli örnek; hatasız üç bağımsız başarıda birden fazla koşul içeren görev önerilir. Bu kural tabanlı destek, standartlaştırılmış öğrenci yeteneği ölçümü değildir.
 - Ada ustalığından bir gün sonra ilk hatırlama; zamanında ve ipucusuz başarıda 3, 7, 14 günlük aralıklar. İpucuyla başarı veya hata ertesi güne döner. Erken çalışma aralığı ilerletmez. Eski kayıtlarda geçmiş hatırlama başarısı varsayılmaz; ilk kontrol önerilir. Takvim yalnızca uygulama içinde görünür.
 - Ayar simülasyonu ve mesaj üzerinde kanıt işaretleme, bilgiyi örnek bir ekranda uygulamayı ister. Bunlar gerçek hesap ayarlarını değiştirmez; sınıf dışı davranış değişikliğini tek başına kanıtlamaz.
-- Ortak görevde kanıt, eylem planı ve güvenli paylaşım rolleri vardır. En az iki üyenin her biri kendi parçasını çözer ve herkes birleşen planı onaylar. Üyelik değişirse yeni ortak plan başlar. Puan toplama hedefi bu görevden ayrıdır.
-- Yönetici 500 karaktere kadar gözlem/öneri kaydeder. Öğrenci Becerilerim ekranında okur. Not sıfırlamada korunur; öğretmen silebilir. Uygulama, hatırlama ve ortak çözüm göstergeleri yönetim panelindedir.
+- Yönetici 500 karaktere kadar gözlem/öneri kaydeder. Öğrenci Becerilerim ekranında okur. Not sıfırlamada korunur; öğretmen silebilir. Uygulama ve hatırlama göstergeleri yönetim panelindedir.
 - Çeldiriciler yaygın yanlış akıl yürütmelere yaklaştırılmıştır. Güçlük için gerçek öğrenci pilotu ve madde analizi hâlâ gereklidir. Mevcut soru bankası sonludur; uyarlama yeni soru üretmez.
 
 ## Görsel karar verme
@@ -52,7 +48,6 @@ Bu, bütün dünyayı kapsadığı iddia edilen bir tarama değil, altı temsil�
 | [Duolingo](https://blog.duolingo.com/time-spent-learning-well/) | XP toplamından çok öğrenmeye bağlı görevler | Yeni: kullanıcı seçimiyle son yedi günde 1/3/5 çalışma günü hedefi. Gün kaçırma cezası yok. |
 | [Khan Academy](https://support.khanacademy.org/hc/en-us/articles/360037494231-What-are-Mastery-Challenges) | Öğrenilmiş becerilere geri dönme ve ustalık takibi | Mevcut zamanlı tekrara ek olarak öğrenme/uygulama/ipucusuz hatırlamayı ayıran yeni beceri pasaportu. |
 | [ClassDojo](https://www.classdojo.com/en-us/points/) | Belirli beceriye olumlu geri bildirim | Mevcut öğretmen notları ve hata sonrası açıklama korunur. Sonuçlar artık varsayılan olarak öğrencinin devam düğmesini bekler. |
-| [Minecraft Education](https://education.minecraft.net/en-us/discover/what-is-minecraft) | Ortak üretim, uygulama ve erişilebilirlik | Mevcut rol paylaşmalı ortak plan ve uygulama ekranları korunur; sakin mod ve okunabilir alan seçimi eklenir. |
 | [Code.org](https://support.code.org/hc/en-us/articles/26001058366093-Teaching-Computer-Science-Fundamentals-Courses-A-F) | Küçük görevden daha karmaşık uygulamaya ilerleme | Mevcut sıralı ada kilitleri ve farklı soru biçimleri korunur. |
 | [SuperBetter](https://superbetter.zendesk.com/hc/en-us/articles/13566227442075-What-is-a-Challenge) | Temalı küçük görev kümeleri | Mevcut ada temaları ve görsel görevler tek rota içinde tutulur; sağlık veya terapi sonucu vaat edilmez. |
 
@@ -71,7 +66,7 @@ Bu sürüm önerilen 1, 2, 3 ve 5. geliştirmeleri uygular. Deneysel ön test/so
 | Dallanan olay dosyası | Bir seçimin sonucuna göre değişen sahneyi inceler; hatadan sonra güvenli plana döner | Sahne, seçim, sonuç ve çıkarılan güvenlik ilkesi |
 | Eminlik ve gerekçe | Her adanın son kararında, doğru yanıt gösterilmeden önce eminliğini ve nedenini belirtir | Öğrencinin kendi ifadesi, cevap doğruluğu, eminlik ve öğretmen yorumu |
 | Üretim atölyesi | Öğrendiğini kurgusal bir mesaj, rehber, afiş, sahne veya plana dönüştürür | Üç alandan oluşan ürün, sürümü ve ölçütlere göre öğretmen değerlendirmesi |
-| Dünyada görünür katkı | Adaları ve ortak takım görevini tamamlar | Sunucunun gerçek tamamlanma kaydından türeyen dünya değişimi |
+| Dünyada görünür katkı | Adaları tamamlar | Sunucunun gerçek tamamlanma kaydından türeyen dünya değişimi |
 
 Üç olay: arkadaş hesabından gelen ödül mesajı (Mesaj Feneri sonrasında), fotoğraf izni ve arkadaş desteği (Dostluk Köprüsü sonrasında), yenilenen oyun aboneliği ve kaynak kontrolü (Oyun Limanı sonrasında). Bunlar gerçek bağlantı açmayan, şifre/ödeme almayan güvenli simülasyonlardır. Seçimler sonraki sahneyi değiştirir; hata sonrası onarma yolları vardır. Dosya kaldığı sahneden devam eder; tamamlanmış dosyada bütün kararların sonuçları okunur. Tekrar başlatınca önceki son rapor sunucuda sınırlı biçimde korunur. Olay döngüsü, geçersiz seçim, sahne atlama ve tekrar isteği sunucuda kontrol edilir.
 
@@ -79,7 +74,7 @@ Altı atölye görevi ilgili ada tamamlanınca açılır. Görevler: şüpheli m
 
 Ürün değerlendirmesinde doğruluk, gerekçe/kanıt ve uygulanabilirlik için 0, 1, 2 düzeyleri kullanılır. Düzeylerin açıklamaları öğrenciye önceden sunulur. Gerekçeler ayrıca açıklık ve kanıtla bağlantı açısından değerlendirilebilir. Açık uçlu metinlere otomatik doğruluk veya yapay zekâ notu verilmez. Öğretmen geri bildirimi portfolyoda görünür. Metin değişince sürüm yükselir; önceki değerlendirme eski sürüme ait olarak işaretlenir. Eski sürümün öğretmen ekranından değerlendirilmesi sunucuda reddedilir. Tekrar gönderme XP üretmez ve ada kilitlerini değiştirmez.
 
-Dünya restorasyonu tamamlanan adanın kalıcı kaydını kullanır: fener ışıkları, kale kalkanı, bahçe çiçekleri, onarılmış köprü, mercek ışığı ve liman bayrağı. Sonradan yapılan bir tekrar hatası dünyayı geri karartmaz. Ortak fener, gerçek rol paylaşmalı takım görevi tamamlandığında görünür. Karakter sözleri hangi güvenli davranışın dünyadaki değişime karşılık geldiğini açıklar.
+Dünya restorasyonu tamamlanan adanın kalıcı kaydını kullanır: fener ışıkları, kale kalkanı, bahçe çiçekleri, onarılmış köprü, mercek ışığı ve liman bayrağı. Sonradan yapılan bir tekrar hatası dünyayı geri karartmaz. Karakter sözleri hangi güvenli davranışın dünyadaki değişime karşılık geldiğini açıklar.
 
 Eminlik, öğrencinin kendi beyanıdır; tek başına psikometrik ölçüm sayılmaz. Her adanın son kararı kısa ayrı bir ekranda gerekçelendirilir; tüm sorulara yazı yükü eklenmez. Son gerekçe ada başına saklanır; bütün geçmiş yanıtların saklandığı iddia edilmez. Eski tarayıcıların açık oturumlarını bitirebilmesi için önceki API biçimi uyumludur; yeni arayüz son kararda gerekçe adımını kullanır. Genel öğretmen notu mevcut sıfırlama davranışıyla korunur; öğrenci sıfırlamayı açıkça onaylarsa olay/ürün/gerekçe kayıtları da sıfırlanır.
 

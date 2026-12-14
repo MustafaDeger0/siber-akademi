@@ -35,11 +35,11 @@ export function createShop({read,write,render,api,active}){
    return `<section class="purchase">${identityCard(p,{...a.look,[i.slot]:i.id})}<h2>${i.name} · ${i.cost} XP</h2><p>${text}</p><div>${button('id="shop-back"','Geri',false,'secondary')} ${button('id="shop-confirm"','Satın al',!canBuy(i))}</div></section>`;
   }
   return `<section class="market" data-section="collection"><div class="market-heading"><h1>Mağaza</h1><strong>Harcanabilir <b>${balance} XP</b></strong></div>
-   <div class="shop-head">${identityCard(p)}<div><b>Toplam ${p.rewards.total} XP</b><p>Alışveriş sıralama puanını düşürmez.${a.teamReward?' Takım bonusun +20 XP.':''}</p></div></div>
+   <div class="shop-head">${identityCard(p)}<div><b>Toplam ${p.rewards.total} XP</b><p>Alışveriş sıralama puanını düşürmez.</p></div></div>
    <p role="status" class="shop-status">${escapeName(notice)}</p>
    ${selected?detail(selected):`<div class="shop-filters">${Object.entries({all:'Tümü',...categories,ready:'Alabileceklerim',owned:'Çantam ('+bag.length+')'}).map(([id,name])=>button('data-filter="'+id+'" aria-pressed="'+(filter===id)+'"',name,false,'')).join('')}</div>
    <div class="shop-grid">${visible.map(card).join('')||'<p>'+(filter==='owned'?'Çantan boş. Tümü bölümünden bir eşya seç.':'Şimdilik alabileceğin bir eşya yok. Adaları tamamlayarak XP kazan.')+'</p>'}</div>
-   <details class="special-skills"><summary>Özel unvanlarım</summary><div><span>Yol Gösterici · ${a.thanks?a.thanks+' teşekkür':'Arkadaşından teşekkür al'}</span><span>Kalkan Muhafızı · ${a.finalWon?'Kazanıldı':'Finali tamamla'}</span></div></details>`}</section>`;
+   <details class="special-skills"><summary>Özel unvanlarım</summary><div><span>Kalkan Muhafızı · ${a.finalWon?'Kazanıldı':'Finali tamamla'}</span></div></details>`}</section>`;
  }
  function show(){render();window.scrollTo({top:0});}
  async function act(action,message){
