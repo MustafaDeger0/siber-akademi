@@ -58,7 +58,7 @@ Bu, bütün dünyayı kapsadığı iddia edilen bir tarama değil, altı temsil�
 
 Haftalık gösterge yalnızca bu sürümden sonra sunucunun kaydettiği öğrenme günlerini sayar. Aynı gün tekrar yapmak gün sayısını artırmaz. Eski kayıtlara uydurma çalışma günleri eklenmez. Son 60 günlük tarih anahtarları tutulur; konum veya gerçek ad toplanmaz. Hedef tercihi XP ya da ödül değiştirmez.
 
-Numaralı görsel kontrolleri görselden ayrı bir şeride taşındı. Böylece telefon genişliği veya metin büyütme sırasında metnin üzerine sayı rozeti gelmez. Metinli seçenekler ve görselin metin dökümü korunur. Sakin mod animasyonları kapatır; bütün cevaplarda otomatik geçiş isteğe bağlıdır.
+Görsel sorularda yanıtlar yalnızca metinli şıklardan seçilir. Görselin yanında ikinci bir düğme grubu bulunmaz.
 
 Gerçek sınıfta pilot uygulama, madde güçlüğü analizi ve öğrenme/kalıcılık değerlendirmesi hâlâ gerekir. Bu değişiklikler 'en iyi' veya pedagojik etkisi kanıtlanmış ürün iddiası oluşturmaz.
 
