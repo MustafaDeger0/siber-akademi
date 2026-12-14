@@ -76,7 +76,7 @@ export function tasksPage(player){
  const icons={transfer:'puzzle',progress:'rotate-ccw',story:'book-open',team:'shield-check',studio:'pencil',final:'trophy'};
  const a=player?.adventure||{}, labs=player?.learning?.transfers||[];
  const status={
- story:'Yolunu seç',transfer:labs.filter(t=>t.complete).length+' / '+labs.length+' görev',
+ story:(a.mastered||0)+' / 6 ışık parçası',transfer:labs.filter(t=>t.complete).length+' / '+labs.length+' görev',
  team:a.teamReward?'Ödül alındı':'Takım kur veya katıl',progress:player?.state.review?.length?player.state.review.length+' soru bekliyor':'Konu seç',
  studio:'Olay çöz veya tasarla',final:a.finalWon?'Tamamlandı':a.finalUnlocked?'Hazır':(a.mastered||0)+' / 6 adada ustalaştın'
  };
@@ -88,6 +88,7 @@ export function tasksPage(player){
  return `<section class="sea-tasks"><h1>Görevler</h1>
  <div class="next-task"><span><small>SIRADAKİ ADIM</small><strong>${next?next.name:a.final&&!a.final.complete?'Finale devam et':a.finalWon?'Finali yeniden oyna':'Final görevi'}</strong></span>
  <button class="primary" ${next?'data-home-continue':'data-next-final'}>${next?'Adaya git':'Finale git'} ${symbol('arrow-right')}</button></div>
+ <button class="quest-banner" data-home-feature="quests"><span>${symbol('shield-check')} Özel görevler</span><small>${(player?.learning.quests||[]).filter(t=>t.complete).length}/18 aşama · 6 görev rozeti ${symbol('chevron-right')}</small></button>
  <h2>Alıştırmalar</h2><div class="sea-grid">${['progress','transfer','studio'].map(card).join('')}</div>
  <h2>Macera</h2><div class="sea-grid">${['story','team','final'].map(card).join('')}</div></section>`;
 }

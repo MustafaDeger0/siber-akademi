@@ -59,7 +59,7 @@ try{
  await checkMapLayout();
  for(const [width,height] of [[1536,698],[1920,870],[1280,720]]){await page.setViewportSize({width,height});const fit=await page.evaluate(()=>({scroll:document.documentElement.scrollHeight,client:innerHeight,side:document.querySelector('.sea-header').scrollHeight,sideClient:document.querySelector('.sea-header').clientHeight}));assert.ok(fit.scroll<=fit.client+1,JSON.stringify({member:true,width,height,...fit}));assert.ok(fit.side<=fit.sideClient+1,JSON.stringify(fit));const cards=await page.locator('.sea-label').evaluateAll(els=>els.map(el=>({scroll:el.scrollHeight,client:el.clientHeight})));for(const card of cards)assert.ok(card.scroll<=card.client+1,JSON.stringify(card));}await page.setViewportSize({width:1536,height:698});await shot('home');await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await shot('phone-home');await page.setViewportSize({width:1536,height:698});
  await page.locator('[data-home-continue]').click();await page.locator('.region-dialog').waitFor();assert.equal(await page.locator('.quiz-dialog').count(),0);await page.locator('#close-modal').click();
- await page.locator('.member-home [data-view="badges"]').click();await shot('badges');assert.equal(await page.locator('.badge-card').count(),18);await page.locator('[data-view="home"]').first().click();
+ await page.locator('.member-home [data-view="badges"]').click();await shot('badges');assert.equal(await page.locator('.badge-card').count(),30);await page.locator('[data-view="home"]').first().click();
  for(const id of ['story','transfer','team','progress','final']){await tab(id);await page.locator('#close-adventure').click();}await page.reload();await waitReady();assert.equal(await page.locator('.member-home').count(),1);
  await page.locator('#open-adventure').click();await page.locator('.sea-world').waitFor();assert.equal(await page.locator('.sea-world .sea-isle').count(),6);assert.equal(await page.locator('.sea-world .sea-isle:disabled').count(),5);await page.locator('[data-view="home"]').first().click();await openFeature('progress');await page.getByText('Haftalık çalışma hedefim',{exact:true}).click();await page.locator('#weekly-goal').selectOption('5');await page.locator('#weekly-goal option[value="5"]:checked').waitFor({state:'attached'});await page.locator('#calm-experience').click();await page.locator('#calm-experience[aria-pressed="true"]').waitFor();assert.equal(await page.locator('html').getAttribute('data-calm'),'true');await page.locator('#calm-experience').click();await page.locator('#calm-experience[aria-pressed="false"]').waitFor();await shot('journey-overview');await page.locator('#close-adventure').click();await shot('tasks');await page.locator('[data-view="league"]').click();await page.locator('.league-summary').waitFor();await shot('league');await page.locator('#open-adventure').click();
  console.log('Home UI passed: welcome, three-step intro, six destinations, safe continuation, reload and desktop fit');
@@ -88,7 +88,7 @@ try{
  }
  console.log('Sequential map locks and all four new activity widgets passed');
 
- await openFeature('story');await page.locator('#adventure-content').waitFor();await tab('story');await page.locator('[data-path="social"]').click();await page.locator('[data-path="social"][aria-pressed="true"]').waitFor();
+ await tab('story');assert.equal(await page.locator('[data-path]').count(),0);await shot('story');await tab('quests');assert.equal(await page.locator('.quest-card button:disabled').count(),4);
  await tab('final');assert.equal(await page.locator('#start-final').isDisabled(),true);await tab('collection');assert.equal(await page.locator('dialog[open]').count(),0);
  await page.locator('[data-buy="shield"]').click();assert.ok(await page.locator('#shop-confirm').isDisabled());
  const d=fresh();d.total=1200;for(const [id,list] of Object.entries(answers)){d.done.push(id);for(let i=0;i<list.length;i++)d.claimed.push(id+':'+i);}d.adventure={path:'social',introduced:true};
@@ -97,6 +97,26 @@ try{
  await page.locator('#start-final').waitFor();
  assert.equal(await page.locator('.journey-menu,.adventure-tabs,.collection-secondary').count(),0);
  await shot('map-final');await page.locator('#close-adventure').click();
+ await tab('quests');await shot('quests');
+ await page.setViewportSize({width:320,height:720});await shot('quests-small');
+ assert.ok(await page.locator('#adventure-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+ await page.setViewportSize({width:1536,height:698});
+ await page.locator('[data-transfer="quest-truth-1"]').click();
+ for(const [i,picks] of [[0],[0],[1],[1,2]].entries()){
+  await page.locator('.quiz-meta').filter({hasText:'AŞAMA '+[1,2,2,3][i]+' / 3'}).waitFor();
+  if(i===1){
+   await page.reload();await waitReady();await tab('quests');
+   await page.locator('[data-transfer="quest-truth-2"]').click();
+  }
+  for(const index of picks)await page.locator('[data-option="'+index+'"]').click();
+  await page.locator('#answer-action').click();
+  await page.locator(i===1?'.right-decision':'.answer-success').waitFor();
+  await page.locator('#continue-answer').click();
+ }
+ await page.locator('#back-quests').waitFor();
+ assert.match(await page.locator('.quest-result').innerText(),/Veri Dedektifi/);
+ await shot('quest-won');await page.locator('#back-quests').click();await page.locator('#close-adventure').click();
+ await page.locator('[data-view="badges"]').first().click();assert.equal(await page.locator('.badge-card.is-earned').filter({hasText:'Veri Dedektifi'}).count(),1);
  await tab('collection');await shot('shop');assert.equal(await page.locator('.shop-grid article').count(),24);
  assert.equal(await page.locator('dialog[open]').count(),0);
  await page.locator('[data-filter="frame"]').click();await shot('frames');
@@ -151,5 +171,5 @@ try{
  await page.setViewportSize({width:1536,height:698});const savedBefore=await db.prepare('SELECT xp,document FROM players WHERE username=?').bind('UI_Kasif').first();await page.locator('[data-view="profile"]').click();await page.locator('[data-logout]').click();await page.locator('.guest-home').waitFor();await page.locator('[data-login]').click();await page.locator('#login-username').fill('UI_Kasif');await page.locator('#login-password').fill(randomBytes(16).toString('hex'));await page.locator('#account-form [type="submit"]').click();await page.locator('.account-error').filter({hasText:'doğru değil'}).waitFor();await page.locator('#login-password').fill(testPassword);await shot('login');await page.locator('#account-form [type="submit"]').click();await page.locator('.member-home').waitFor();const savedAfter=await db.prepare('SELECT xp,document FROM players WHERE username=?').bind('UI_Kasif').first();assert.deepEqual(savedAfter,savedBefore);await page.locator('#open-adventure').click();await page.locator('.sea-world').waitFor();await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await shot('phone-journey');await page.locator('[data-view="profile"]').click();await page.locator('[data-logout]').click();await page.locator('.guest-home').waitFor();await page.locator('[data-login]').click();await page.locator('#login-username').fill('UI_Kasif');await page.locator('#login-password').fill(testPassword);await page.locator('#show-password').click();assert.equal(await page.locator('#login-password').getAttribute('type'),'text');await shot('phone-login');await page.locator('#account-close').click();console.log('Account UI passed: registration, real logout, incorrect/correct login, preserved progress, mobile overview and password visibility');
 
  const legacyToken=randomBytes(32).toString('base64url'),legacyDoc=fresh();legacyDoc.total=60;legacyDoc.claimed=['message:0','message:1'];await db.prepare('INSERT INTO players (id,username,username_key,avatar,xp,completed,document,version,created_at) VALUES (?,?,?,?,60,0,?,0,?)').bind(legacyToken,'Legacy_UI','legacy_uı','cat',JSON.stringify(legacyDoc),Date.now()).run();await context.addCookies([{name:'academy',value:legacyToken,domain:'academy.test',path:'/',httpOnly:true,sameSite:'Lax'}]);await page.reload();await page.locator('.member-home').waitFor();await page.locator('[data-view="profile"]').click();await page.locator('[data-logout]').click();await page.locator('#password-confirm').waitFor();assert.equal(await page.locator('#login-username').inputValue(),'Legacy_UI');assert.equal(await page.locator('#login-username').getAttribute('readonly'),'');await page.locator('#login-password').fill(legacyPassword);await page.locator('#password-confirm').fill(legacyPassword);await page.locator('#account-form [type="submit"]').click();await page.locator('.guest-home').waitFor();const preservedLegacy=await db.prepare('SELECT document FROM players WHERE id=?').bind(legacyToken).first();assert.equal(preservedLegacy.document,JSON.stringify(legacyDoc));await page.locator('[data-login]').click();await page.locator('#login-username').fill('Legacy_UI');await page.locator('#login-password').fill(legacyPassword);await page.locator('#account-form [type="submit"]').click();await page.locator('.member-home').waitFor();console.log('Legacy UI passed: password attachment, preserved progress, logout and re-login');
- assert.deepEqual(errors,[]);console.log('UI flows passed: profile fit, paths, locks, purchase/equip, team gift, six final questions, practice, reset cancel, phone width');
+ assert.deepEqual(errors,[]);console.log('UI flows passed: profile fit, quests, locks, purchase/equip, team gift, six final questions, practice, reset cancel, phone width');
 }catch(error){await shot('failure');console.error(await page.locator('body').innerText());console.error(await page.locator('.home-heading,.home-hero,.home-destinations,.home-feature,.guest-header,.guest-footer,.sidebar,.guide-card,.lesson-note').evaluateAll(els=>els.map(e=>({class:e.className,height:e.getBoundingClientRect().height,scroll:e.scrollHeight,client:e.clientHeight}))));throw error;}finally{await browser.close();server.emit('close');await db.close();}

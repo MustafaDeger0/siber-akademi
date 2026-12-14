@@ -304,3 +304,22 @@ body .shop-grid button.primary:disabled{background:#dae4ec;color:#44617a;box-sha
 .rank-progress progress{width:100px;accent-color:#1269b6}
 .xp-note{display:block;color:#154e84;font-size:15px;margin-top:6px}
 @media(max-width:760px){.rank-progress{gap:6px;font-size:14px}}
+
+/* Özel görevler */
+.sea-tasks .quest-banner{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:16px 0;padding:15px 20px;background:#e0efff;color:#15487f;border:2px solid #b4d6fa;border-radius:18px;font-size:20px}
+.quest-banner span,.quest-banner small{display:flex;align-items:center;gap:8px}
+.quest-banner:hover{background:#cbe5ff}
+.quest-intro{color:#2b537e;padding:8px 0 16px;line-height:1.45}
+.quest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.quest-card{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px;background:#fff;border:1px solid #c8ddf6;border-radius:20px;box-shadow:0 3px #16385a0d}
+.quest-card h3{margin:4px 0;color:#123457;font-size:19px;line-height:1.22}
+.quest-card small{color:#225e9c;font-weight:850}
+.quest-card p{margin:0;font-size:15px;color:#415e80;line-height:1.28}
+.quest-art .emblem{width:68px;height:auto;display:block}
+.quest-card button.secondary{padding:10px 12px;background:#e4f1ff;color:#114e96;border-color:#bfdafa;font-size:16px}
+.quest-result{display:flex;align-items:center;justify-content:center;text-align:center;gap:16px;flex-direction:column;padding:24px 4px}
+.quest-result h2,.quest-result p{margin:0}
+.quest-result .emblem{width:120px;height:auto}
+.quest-result button{max-width:100%;white-space:normal;height:auto}
+@media(max-width:1050px){.quest-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.quest-card{grid-template-columns:52px minmax(0,1fr);gap:8px;padding:12px}.quest-art .emblem{width:50px}.quest-card button.secondary{grid-column:1/-1;width:100%}.quest-banner small{font-size:14px}}

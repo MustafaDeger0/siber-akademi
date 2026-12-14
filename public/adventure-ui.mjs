@@ -1,6 +1,8 @@
 import {realmArt} from './visual-scenes.mjs';
 import {questionMarkup,initialResponse,readyResponse,bindQuestion} from './question-ui.mjs';
-import {paths,items,objectives,finalQuestions} from './adventure-data.mjs';
+import {questProgress} from './expeditions.mjs';
+import {drawBadge} from './badge-art.mjs';
+import {items,objectives,finalQuestions} from './adventure-data.mjs';
 import {worlds} from './worlds.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function createAdventureUI(ctx){
@@ -12,7 +14,23 @@ export function createAdventureUI(ctx){
  const actions=async(fn,success)=>{if(working)return;working=true;error='';draw();try{await fn();if(success)error=success;}catch(e){error=e.message;}finally{working=false;render();draw();}};
  async function game(body){const r=await api('/api/game',body);setPlayer(r.player);return r;}
  function weeklyGoal(){const experience=getPlayer().learning.experience;return '<span class="weekly-goal"><b>'+experience.activeDays+'/'+experience.goal+'</b><label>Son 7 günde çalışma<select id="weekly-goal" aria-label="Haftalık çalışma günü hedefin">'+[1,3,5].map(n=>'<option value="'+n+'" '+(n===experience.goal?'selected':'')+'>'+n+' gün hedefle</option>').join('')+'</select></label></span>';}
- function story(){const a=av(),path=paths.find(p=>p.id===a.path)||paths[0];return `<section class="story-chapter"><div class="story-orb" aria-hidden="true">${a.finalWon?'🛡️':'✨'}</div><div><span class="eyebrow">ORTAK KALKANIN HİKÂYESİ</span><h2>${a.chapter?.title||'Sönen fenerlerin sırrı'}</h2><p>${a.chapter?.text||''}</p></div></section><div class="studio-entry-links"><button class="secondary" data-open-studio="world">Canlanan dünyam →</button><button class="secondary" data-open-studio="cases">Olay dosyalarım →</button></div><div class="light-fragments" aria-label="Altı ışık parçası">${worlds.map(w=>`<span class="${progress(w)===5?'lit':''}" title="${w.name}"><i aria-hidden="true">◆</i><b>${w.name}</b></span>`).join('')}</div><div class="route-heading"><h3>Senin keşif yolun</h3><span>Seçimini istediğin zaman değiştirebilirsin.</span></div><div class="route-grid">${paths.map(p=>`<button class="route-card ${p.id===path.id?'chosen':''}" data-path="${p.id}" aria-pressed="${p.id===path.id}">${icon(p.icon)}<span><b>${p.name}</b><small>${p.description}</small></span>${p.id===path.id?icon('check'):''}</button>`).join('')}</div><div class="route-destination"><button class="secondary" id="route-action">${path.id==='explorer'?'İpuçlu keşfe dön':path.id==='achiever'?'Becerilerimi incele':path.id==='social'?'Takımıma git':'Kaşifler ligine bak'} →</button></div><p class="adventure-note">Adalar 1’den 6’ya sırayla açılır. Keşif tercihin bu sırayı değiştirmez; yeni bölümler ve koleksiyon parçaları öğrendikçe açılır. XP kazandıkça mağazadan profilini kişiselleştirebilirsin.</p>`;}
+ function story(){
+  const a=av(),n=a.mastered,next=worlds.find(w=>progress(w)<5);
+  return `<section class="story-chapter"><div class="story-orb" aria-hidden="true">${a.finalWon?'🛡️':'✨'}</div><div><span class="eyebrow">ORTAK KALKAN · ${n}/6 IŞIK PARÇASI</span><h2>${a.finalWon?'Ortak Kalkan parlıyor!':a.chapter.title}</h2><p>${a.finalWon?'Sis dağıldı. Altı adayı korudun! Şimdi özel görevlerde ada sakinlerine yardım edebilirsin.':a.chapter.text}</p></div></section>
+  <div class="light-fragments" aria-label="Altı ışık parçası">${worlds.map(w=>`<span class="${progress(w)===5?'lit':''}"><i aria-hidden="true">◆</i><b>${w.name} · ${progress(w)}/5</b></span>`).join('')}</div>
+  <div class="studio-entry-links">${a.finalWon?'<button class="primary" data-journey="quests">Özel görevleri aç</button>':next?`<button class="primary" id="story-next">${next.name} adasına git</button>`:'<button class="primary" data-journey="final">Finale git</button>'}<button class="secondary" data-open-studio="world">Canlanan dünyam</button><button class="secondary" data-open-studio="cases">Olay dosyalarım</button></div>`;
+ }
+ function questPage(){
+  const rows=getPlayer().learning.quests,missions=questProgress(rows);
+  return `<div class="quest-intro"><b>${rows.filter(t=>t.complete).length}/18 aşama</b> · Her adayı bitirince bir görev açılır. Üç aşamayı tamamla, rozeti kazan.</div>
+  <div class="quest-grid">${missions.map((c,i)=>{
+   const task=c.next||c.tasks[0],unlocked=rows.some(r=>r.id===task.id&&r.open);
+   return `<article class="quest-card"><div class="quest-art">${drawBadge('quest-'+c.skill,!!c.next)}</div>
+    <div><small>${worlds[i].name} · ${c.count}/3</small><h3>${c.title}</h3>
+    <p>${!unlocked?'Önce bu adayı tamamla.':c.next?task.title:'✓ '+c.badge+' rozetini kazandın!'}</p></div>
+    <button class="secondary" data-transfer="${task.id}" ${!unlocked||working?'disabled':''}>${!unlocked?'Kilitli':!c.next?'Tekrar çöz':c.count?'Devam et':'Başla'}</button></article>`;
+  }).join('')}</div>`;
+ }
  function team(){
   if(loading)return '<p class="center-message">Takımın geliyor…</p>';
   if(confirmation)return `<section class="gift-confirm"><h2>${confirmation.type==='leave'?'Takımından ayrılsın mı?':confirmation.type==='thanks'?'Arkadaşına teşekkür et':'Bir parçanı hediye et'}</h2><p>${confirmation.type==='leave'?'XP, rozet ve koleksiyonun sende kalır.':confirmation.type==='thanks'?`Bir ipucunu birlikte konuştuğun ${esc(confirmation.to)} için “Yol Gösterici” teşekkürü gönderilecek. Bu işlem XP kazandırmaz.`:`${esc(items.find(i=>i.id===confirmation.item)?.name)} çantandan çıkıp ${esc(confirmation.to)} adlı takım arkadaşına geçecek.`}</p><div class="reward-actions"><button class="secondary" id="cancel-social">Vazgeç</button><button class="primary" id="confirm-social" ${working?'disabled':''}>${working?'Kaydediliyor…':'Onayla'}</button></div></section>`;
@@ -37,9 +55,10 @@ export function createAdventureUI(ctx){
  function transferPage(){const l=getPlayer().learning,format={hotspot:'Görselde bul',classify:'Kartları grupla',comic:'Çizgi roman',settings:'Ayar simülasyonu',evidence:'Kanıt seç'},pages=Math.ceil(l.transfers.length/4);return '<div class="progress-intro"><h2>Görsel görevler</h2><p>'+l.transfers.length+' görev · Görseli incele, kartları grupla, hikâyenin kararını ver.</p></div><div class="transfer-grid visual-lab-grid">'+l.transfers.slice(transferPageIndex*4,transferPageIndex*4+4).map(t=>'<article><div class="lab-art" aria-hidden="true">'+realmArt(t.skill||'privacy')+'</div><div class="lab-card-copy"><span class="lab-format">'+(format[t.type]||'Uygula')+'</span><h3>'+esc(t.title)+'</h3><p>'+(t.complete?'✓ Tamamlandı · Yeniden deneyebilirsin':t.open?'Örnek ekranda becerini göster.':'Önce '+esc(t.unlockName)+' adasını tamamla.')+'</p></div><button class="primary" data-transfer="'+t.id+'" '+(!t.open||working?'disabled':'')+'>'+(t.complete?'Yeniden uygula':t.open?'Görevi aç':'Ada tamamlanınca açılır')+'</button></article>').join('')+'</div><div class="adventure-pagination"><button class="secondary" id="labs-prev" '+(transferPageIndex===0?'disabled':'')+' aria-label="Önceki görsel görevler">← Önceki</button><span>'+(transferPageIndex+1)+' / '+pages+'</span><button class="secondary" id="labs-next" '+(transferPageIndex>=pages-1?'disabled':'')+' aria-label="Sonraki görsel görevler">Sonraki →</button></div>';}
 
  function finalPage(){const a=av(),r=a.final;return `<section class="final-intro"><div class="final-cloud" aria-hidden="true">${a.finalWon?'🛡️':'☁️'}</div><span class="eyebrow">BÜYÜK FİNAL</span><h2>${a.finalWon?'Ortak Kalkan parlıyor!':'Sis Bulutu’nu dağıt'}</h2><p>Finalde 6 soru var. En az 5 doğruyla Kalkan Muhafızı rozetini ve bir kez +90 XP kazan.</p><div class="final-gates">${worlds.map(w=>`<span class="${progress(w)===5?'ready':''}">${progress(w)===5?'✓':'○'} ${w.name}</span>`).join('')}</div>${r?.complete?`<p class="final-score"><b>${r.score} / 6 doğru</b> · ${r.passed?'Finali tamamladın!':'Yeni ipuçları öğrendin; tekrar deneyebilirsin.'}</p>${!r.passed?`<div class="final-review">${r.results.map((result,i)=>!result.correct?`<span>↻ ${finalQuestions[i].title}</span>`:'').join('')}</div>`:''}`:''}<button class="primary" id="start-final" ${!a.finalUnlocked||working?'disabled':''}>${!a.finalUnlocked?'Önce 6 ışık parçasını tamamla':r&&!r.complete?'Finale kaldığım yerden devam':a.finalWon?'Finali yeniden keşfet':'Finale başla'} →</button><small>Finalde yanlış cevap XP düşürmez. Her kararın ardından açıklama görürsün; yeniden denemek serbest.</small></section>`;}
+ const startLearning=async(body,kind)=>{if(working)return;working=true;draw();try{const r=await game(body);working=false;render();onLearning(kind,r.player.learning[kind+'Run']);}catch(e){working=false;error=e.message;draw();}};
  function draw(){
-  const p=getPlayer(),labels={story:'Ada hikâyesi',transfer:'Görsel görevler',progress:'Tekrar yap',team:'Takım görevleri',final:'Final görevi'};
-  const pages={story,transfer:transferPage,team,progress:progressPage,final:finalPage};
+  const p=getPlayer(),labels={quests:'Özel görevler',story:'Ada hikâyesi',transfer:'Görsel görevler',progress:'Tekrar yap',team:'Takım görevleri',final:'Final görevi'};
+  const pages={quests:questPage,story,transfer:transferPage,team,progress:progressPage,final:finalPage};
   const title=labels[tab],body=pages[tab]();
   const scroll=$('#adventure-content')?.scrollTop||0;
   modal.setAttribute('aria-label',title);
@@ -47,12 +66,14 @@ export function createAdventureUI(ctx){
   modal.innerHTML=`<div class="modal-top journey-top"><b>${title}</b><button class="close-button" id="close-adventure" aria-label="Kapat">${icon('close')}</button></div>
   <div class="journey-main"><section id="adventure-content" data-section="${tab}" class="adventure-content">${body}</section>
   <footer class="adventure-footer">${tab==='progress'?'<button id="calm-experience" class="text-button" aria-pressed="'+p.learning.experience.calm+'">'+(p.learning.experience.calm?'☁ Sakin mod açık':'☁ Sakin mod')+'</button>':''}<p class="adventure-status" role="status">${esc(error)}</p></footer></div>`;
+  if($('#story-next'))$('#story-next').onclick=()=>onWorld(worlds.find(w=>progress(w)<5).id);
+  modal.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>open(b.dataset.journey));
   modal.querySelectorAll('[data-open-studio]').forEach(b=>b.onclick=()=>onStudio(b.dataset.openStudio));$('#close-adventure').onclick=()=>modal.close();if($('#weekly-goal'))$('#weekly-goal').onchange=e=>actions(()=>game({type:'experience-settings',mode:e.target.value}));if($('#calm-experience'))$('#calm-experience').onclick=()=>actions(()=>game({type:'experience-settings',mode:getPlayer().learning.experience.calm?'lively':'calm'}));if($('#overview-map'))$('#overview-map').onclick=()=>onMap?.();modal.querySelectorAll('[data-overview-world]').forEach(b=>b.onclick=()=>onWorld(b.dataset.overviewWorld));if($('#labs-prev'))$('#labs-prev').onclick=()=>{transferPageIndex--;draw();};if($('#labs-next'))$('#labs-next').onclick=()=>{transferPageIndex++;draw();};
- const startLearning=async(body,kind)=>{if(working)return;working=true;draw();try{const r=await game(body);working=false;render();onLearning(kind,r.player.learning[kind+'Run']);}catch(e){working=false;error=e.message;draw();}};
+
  modal.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>startLearning({type:'review-start',mission:b.dataset.review},'review'));
  modal.querySelectorAll('[data-transfer]').forEach(b=>b.onclick=()=>startLearning({type:'transfer-start',item:b.dataset.transfer},'transfer'));
- if($('#route-action'))$('#route-action').onclick=()=>{const path=av().path||'explorer';if(path==='achiever')open('progress');else if(path==='social')open('team');else if(path==='challenger'){modal.close();onLeague();}else{const next=worlds.find(w=>(getPlayer().state.unlocked||['message']).includes(w.id)&&!getPlayer().state.cleared?.includes(w.id))||worlds[0];onWorld(next.id);}};
-  modal.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>actions(()=>game({type:'path',path:b.dataset.path}),'Keşif yolun güncellendi.'));
+
+
 
   if($('#members-prev'))$('#members-prev').onclick=()=>{page--;draw();};if($('#members-next'))$('#members-next').onclick=()=>{page++;draw();};
   modal.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>onWorld(b.dataset.skill));if($('#personal-league'))$('#personal-league').onclick=()=>{modal.close();onLeague();};
@@ -74,5 +95,15 @@ export function createAdventureUI(ctx){
  async function open(next='map'){if(next==='map'){onMap();return;}tab=next;page=0;confirmation=null;error='';loading=next==='team';draw();if(!modal.open)modal.showModal();if(next==='team'){try{const r=await api('/api/crew');crew=r.crew;setPlayer(r.player);}catch(e){error=e.message;}finally{loading=false;if(tab==='team'&&modal.open&&$('#adventure-content'))draw();}}else if(!av().introduced){try{await game({type:'intro'});render();}catch{}}}
  async function finishFinal(runId){await game({type:'final-complete',runId});render();await open('final');}
  function practiceReward(world){modal.className='reward-dialog';modal.innerHTML=`<div class="modal-top"><b>Isınma turu tamamlandı</b><button class="close-button" id="practice-close" aria-label="Isınma sonucunu kapat">${icon('close')}</button></div><div class="reward-screen">${portrait(getPlayer().avatar)}<h2>Artık biraz daha hazırsın!</h2><p>Bu turda ipuçlarını denedin. XP, rozet ve kayıtlı keşif ilerlemen değişmedi.</p><div class="reward-actions"><button class="primary" id="practice-real">${world.name} keşfine dön →</button></div></div>`;$('#practice-close').onclick=()=>modal.close();$('#practice-real').onclick=()=>onWorld(world.id);}
- return {open,finishFinal,practiceReward,finishLearning:kind=>open(kind==='transfer'?'transfer':'progress')};
+ return {open,finishFinal,practiceReward,finishLearning:async kind=>{
+  const run=getPlayer().learning.transferRun;
+  if(kind!=='transfer'||!run?.question.stage)return open(kind==='transfer'?'transfer':'progress');
+  const mission=questProgress(getPlayer().learning.quests).find(c=>c.skill===run.skill);
+  const ok=run.results[0].correct,stage=run.question.stage;
+  const next=mission.tasks[ok?stage:stage-1];
+  if(next)return startLearning({type:'transfer-start',item:next.id},'transfer');
+  await open('quests');
+  $('#adventure-content').innerHTML=`<div class="quest-result">${drawBadge('quest-'+mission.skill)}<h2>${mission.badge} rozetini kazandın!</h2><p>${mission.title} · ${mission.count}/3</p><button class="secondary" id="back-quests">Özel görevlere dön</button></div>`;
+  $('#back-quests').onclick=draw;
+ }};
 }

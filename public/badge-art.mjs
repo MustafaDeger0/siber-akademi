@@ -11,6 +11,18 @@ const marks={
  master:'<path d="m28 43 17 12 15-27 15 27 17-12-8 40H36Z" fill="#ffe399" stroke="#8f713b" stroke-width="3"/><path d="M36 82h48v10H36Z" fill="#dba64c" stroke="#8f713b" stroke-width="2"/><circle cx="60" cy="69" r="7" fill="#77cbb6"/><circle cx="28" cy="41" r="5" fill="#fff6d6"/><circle cx="60" cy="26" r="5" fill="#fff6d6"/><circle cx="92" cy="41" r="5" fill="#fff6d6"/>'
 };
 const activityStamps={
+ 'quest-message':['#79c7ff','M68 64l17 18M71 53a17 17 0 1 1-34 0 17 17 0 1 1 34 0M47 53l5 5 9-11'],
+ 'quest-account':['#8ea6ff','M36 38h48v36H36zM50 85h20M60 74v11M61 52a5 5 0 1 1-2 0M60 59v6'],
+ 'quest-privacy':['#efa4cb','M50 43a10 10 0 0 1 20 0v16a10 10 0 0 1-20 0zM41 58a19 19 0 0 0 38 0M60 77v10M50 87h20'],
+ 'quest-kindness':['#fcaa7a','M35 40h50v33H65L52 85V73H35zM49 55l8 8 14-15'],
+ 'quest-truth':['#8cd1ff','M36 36v47h50M47 71V60M61 71V46M75 71V34'],
+ 'quest-gaming':['#ceb2ff','M36 59a24 24 0 1 0 48 0 24 24 0 1 0-48 0M60 42v18l13 7M53 29h14'],
+ luna:['#a9baff','M69 34a26 26 0 1 0 17 39A28 28 0 0 1 69 34ZM75 41v16M67 49h16'],
+ club:['#fab4b8','M34 46h14l4-8h16l4 8h14v34H34ZM49 62a11 11 0 1 0 22 0 11 11 0 1 0-22 0'],
+ offer:['#ffcc79','M39 36h42v50l-10-6-11 6-11-6-10 6ZM49 49h22M49 62h13'],
+ cases:['#96bffa','M33 44h20l6 7h28v31H33ZM45 44v-9h31v9M51 65l6 6 13-13'],
+ labs:['#a8dbea','M51 33h18M54 33v18L36 82h48L66 51V33M47 65h26'],
+ quests:['#f6c25e','M60 29l9 20 21 3-16 15 4 21-18-10-18 10 4-21-16-15 21-3Z'],
  first:['#f0ad62','M43 75 77 41m-24 0h24v24'],
  recall:['#8ab6dc','M38 56a23 23 0 1 1 3 21m-3-37v17h17'],
  partners:['#e9a8a1','M37 60l12-12q8-6 15 1l14 14m-40 1 16 15 10-7m-4-15 13 12 10-10'],
