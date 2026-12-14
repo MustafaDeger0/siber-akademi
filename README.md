@@ -24,14 +24,14 @@ Web Service / Node / Free, build: `npm install --omit=dev`, start: `npm start`, 
 
 İlk ziyarette güvenli, HttpOnly bir cihaz çerezi oluşturulur. Öğrenci kullanıcı adını ve avatarını seçer; e-posta, gerçek ad veya ChatGPT hesabı gerekmez. Bu sürümde kimlik kullanılan tarayıcıya bağlıdır. Çerezlerin silinmesi ya da farklı cihaz kullanılması yeni bir keşif kimliği açar. Kullanıcı adı tek başına giriş anahtarı değildir; başka birinin adıyla hesabına erişilemez.
 
-XP ve görev sonuçları sunucuda hesaplanır. Aynı ödül tekrar puan kazandırmaz. Ortak sıralama sadece kullanıcı adı, avatar, puan ve tamamlanan görev sayısını gösterir. Mevcut görev içeriği ve prototipin görsel tasarımı korunur.
+XP ve görev sonuçları sunucuda hesaplanır. Aynı ödül tekrar puan kazandırmaz. Ortak sıralama sadece takma ad, avatar, seçili profil süsleri, puan ve tamamlanan görev sayısını gösterir. Mevcut görev içeriği ve prototipin görsel tasarımı korunur.
 
 
 ## Devam etme ve sıfırlama
 
 Her adanın oturumu ayrı saklanır. Devam et, kayıtlı sıradaki soruyu açar ve öğrenilmiş soruları atlar; önceki sürümlerde kazanılan soru kayıtları da dikkate alınır. Baştan tekrar keşfet tüm soruları yeniden açar; kazanılan XP yeniden verilmez. Tamamlanmış bir turdaki yanlışlar, sonraki keşifte öncelik kazanır.
 
-Kaşif kartım → İlerlememi sıfırla, açık bir onaydan sonra yalnızca o tarayıcıya ait oyuncunun XP, rozet ve tüm ilerlemesini sıfırlar. Takma ad ve avatar korunur. Eski tur kimlikleri geçersiz olur.
+Kaşif kartım → İlerlememi sıfırla, açık bir onaydan sonra giriş yapılan hesabın XP, rozet ve tüm ilerlemesini sıfırlar. Takma ad ve avatar korunur. Eski tur kimlikleri geçersiz olur.
 
 ## Yönetici paneli
 
@@ -42,7 +42,7 @@ Giriş oturumu HttpOnly, üretimde Secure ve SameSite=Strict çereziyle 8 saat s
 
 ## Yeni macera özellikleri
 
-Maceram düğmesi hikâye, keşif yolu, koleksiyon, takım, beceri ilerlemesi ve final ekranlarını açar. Tasarımın kaynak PDF ile eşleştirmesi [GAMIFICATION.md](GAMIFICATION.md) dosyasındadır. Mevcut oyuncuların XP ve rozetleri korunur; geçmiş kazanımlar ışık taşı bakiyesinde dikkate alınır. Final ayrıca bir kez 90 XP kazandırır.
+Görevler bölümünde ada hikâyesi, keşif yolu, tekrar, görsel görevler, atölye, takım ve final bulunur. Mağaza, Rozetlerim ve Sıralama üst menüden açılır. [Ders ilkeleriyle eşleştirme](GAMIFICATION.md).
 
 `npm test` sunucu, oyun, yetkilendirme, final ve hediye aktarımının testlerini çalıştırır. Playwright ve Chrome bulunan bir geliştirme ortamında `node tests/ui-smoke.mjs` arayüz akışlarını bellek içi veritabanıyla kontrol eder; canlı oyuncu verisine bağlanmaz. Gerekirse ilk argümanda Playwright modülünün dosya URL'si verilebilir. Görseller geçici klasöre yazılır; çıktı klasörü `UI_OUTPUT_DIR` ile seçilebilir.
 
@@ -57,7 +57,7 @@ Adalar 1–6 sırasında açılır. Beş kararı öğrenip adanın turunu tamaml
 
 ## Öğrenme atölyesi
 
-Maceram → Becerilerim ekranı, son yanıtlara göre destek önerisi ve zamanlı hatırlama planını gösterir. Uygula sekmesinde hesap ayarları ve kanıt işaretleme simülasyonları vardır. Takımım ortak görevinde üyelerin ayrı parçaları çözmesi ve birleşen planı onaylaması gerekir. Bu etkinlikler XP kazandırmaz veya düşürmez. Yönetim panelindeki öğrenme gözlemi alanı, öğrenciye geri bildirim iletir. Ayrıntılar GAMIFICATION.md dosyasındadır.
+Görevler → Tekrar yap ekranı, son yanıtlara göre destek önerisi ve zamanlı hatırlama planını gösterir. Görsel görevlerde hesap ayarları ve kanıt işaretleme simülasyonları vardır. Takım görevleri ortak görevinde üyelerin ayrı parçaları çözmesi ve birleşen planı onaylaması gerekir. Bu etkinlikler XP kazandırmaz veya düşürmez. Yönetim panelindeki öğrenme gözlemi alanı, öğrenciye geri bildirim iletir. Ayrıntılar GAMIFICATION.md dosyasındadır.
 
 ## Karşılama ve ana sayfa
 
@@ -71,8 +71,8 @@ Görseller uygulamanın mevcut çizim diliyle SVG olarak hazırlanır; fotoğraf
 
 `UI_CHROME_PATH` değişkeni, tarayıcı testlerinde standart Chrome yerine bir Chromium yürütülebilir dosyası seçmek için kullanılabilir.
 
-## Maceram paneli
+## Harita ve profil
 
-Maceram, Yolculuğum özetiyle açılır. Sıradaki ada, altı adanın tamamlanma/kilit durumları, öğrenilen kararlar ve tekrar zamanı gösterilir. Masaüstünde bölüm menüsü yanda sabit kalır; telefonda altı bölüm iki satırlık menüdedir. Her bölümün konumu üstte görünür. Ana sayfaya dönüş ve haritaya geçiş ayrı düğmelerdir. Koleksiyon ikincil bağlantıdır.
+Haritada sıradaki ada işaretlenir. Soru işareti tanıtımı açar. Profilde seviye ve sonraki hedef, mağazada harcanabilir XP görünür. 24 ürün 150–550 XP karşılığında alınır. Ürünler bir ila altı adada ustalık gerektirir. Harcama toplam XP’yi veya sıralamayı değiştirmez.
 
-Giriş/çıkış üst menüde, giriş ve hesap oluşturma karşılama sayfasındadır. Profilde takma ad değişirse sonraki girişte yeni takma ad kullanılır. Şifre özeti veya oturum anahtarı oyuncu, takım ve yönetim listelerine gönderilmez. Yeni tablolar mevcut verileri silmeden oluşturulur.
+Giriş üst menüde, çıkış profil ekranındadır. Maceraya başla ile hesap oluşturulur. Profilde takma ad değişirse sonraki girişte yeni takma ad kullanılır. Şifre özeti veya oturum anahtarı oyuncu, takım ve yönetim listelerine gönderilmez. Yeni tablolar mevcut verileri silmeden oluşturulur.

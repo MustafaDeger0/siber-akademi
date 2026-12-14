@@ -297,3 +297,10 @@ body .shop-grid button.primary:disabled{background:#dae4ec;color:#44617a;box-sha
  .sea-header .sea-stats{gap:9px;font-size:13px;padding-right:5px}
  .sea-header .sea-xp{padding:5px 6px;gap:3px}
 }
+
+.identity-level,.rank-progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.identity-level{justify-content:space-between}
+.rank-progress{font-size:15px;color:#204e78}
+.rank-progress progress{width:100px;accent-color:#1269b6}
+.xp-note{display:block;color:#154e84;font-size:15px;margin-top:6px}
+@media(max-width:760px){.rank-progress{gap:6px;font-size:14px}}

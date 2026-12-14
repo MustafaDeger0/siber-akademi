@@ -56,7 +56,7 @@ export function seaMap(player){
  const cleared=player?.state.cleared||[];
  const started=player&&(player.rewards.claimed.length||player.run||Object.keys(player.runs||{}).length);
  const action=!player?'data-join':next?'data-home-continue':'data-home-feature="final"';
- const label=!next?'Finale başla':cleared.length===worlds.length?'Tekrar yap':started?'Devam et':'Maceraya başla';
+ const label=!next?(player?.adventure?.final&&!player.adventure.final.complete?'Finale devam et':player?.adventure?.finalWon?'Finali tekrar oyna':'Finale başla'):cleared.length===worlds.length?'Tekrar yap':started?'Devam et':'Maceraya başla';
  return `<section class="sea-map" aria-label="Keşif Adaları">
  <div class="sea-intro"><h1>Keşif Adaları</h1><div class="sea-meter"><progress aria-label="Tamamlanan adalar" value="${cleared.length}" max="6"></progress>${cleared.length}/6 ada</div></div>
  <div class="sea-world">${ripples()}
@@ -86,7 +86,7 @@ export function tasksPage(player){
  };
  const next=player&&nextDiscovery(player,worlds);
  return `<section class="sea-tasks"><h1>Görevler</h1>
- <div class="next-task"><span><small>SIRADAKİ ADIM</small><strong>${next?next.name:a.finalWon?'Finali yeniden oyna':'Final görevi'}</strong></span>
+ <div class="next-task"><span><small>SIRADAKİ ADIM</small><strong>${next?next.name:a.final&&!a.final.complete?'Finale devam et':a.finalWon?'Finali yeniden oyna':'Final görevi'}</strong></span>
  <button class="primary" ${next?'data-home-continue':'data-next-final'}>${next?'Adaya git':'Finale git'} ${symbol('arrow-right')}</button></div>
  <h2>Alıştırmalar</h2><div class="sea-grid">${['progress','transfer','studio'].map(card).join('')}</div>
  <h2>Macera</h2><div class="sea-grid">${['story','team','final'].map(card).join('')}</div></section>`;
