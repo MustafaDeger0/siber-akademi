@@ -73,22 +73,15 @@ export function seaMap(player){
  <button class="sea-round" aria-label="Nasıl oynanır?" data-tour="0">${symbol('circle-help')}</button></div></section>`;
 }
 export function tasksPage(player){
- const icons={transfer:'puzzle',progress:'rotate-ccw',story:'book-open',team:'shield-check',studio:'pencil',final:'trophy'};
- const a=player?.adventure||{}, labs=player?.learning?.transfers||[];
- const status={
- story:(a.mastered||0)+' / 6 ışık parçası',transfer:labs.filter(t=>t.complete).length+' / '+labs.length+' görev',
- team:a.teamReward?'Ödül alındı':'Takım kur veya katıl',progress:player?.state.review?.length?player.state.review.length+' soru bekliyor':'Konu seç',
- studio:'Olay çöz veya tasarla',final:a.finalWon?'Tamamlandı':a.finalUnlocked?'Hazır':(a.mastered||0)+' / 6 adada ustalaştın'
+ const l=player?.learning,done=l?.workshops||[],count=(l?.quests||[]).filter(t=>t.complete).length;
+ const icons={transfer:'puzzle',progress:'rotate-ccw',studio:'pencil'};
+ const card=f=>{
+  const tasks=done.filter(t=>t.group===f.id);
+  const n=tasks.filter(t=>t.complete).length;
+  return `<button data-home-feature="${f.id}" style="--tint:${f.color}"><i>${symbol(f.icon||icons[f.id])}</i><span>${f.title}<small>${f.tag}</small>${f.icon?`<span class="work-count" aria-label="${n} / 4 tamamlandı">${[0,1,2,3].map(i=>`<b class="${i<n?'filled':''}"></b>`).join('')}${n}/4</span>`:''}</span>${symbol('chevron-right')}</button>`;
  };
- const card=id=>{
- const f=homeFeatures.find(x=>x.id===id);
- return `<button data-home-feature="${id}" style="--tint:${f.color}"><i>${symbol(icons[id])}</i><span>${f.title}<small>${status[id]}</small></span>${symbol(id==='final'&&!a.finalUnlocked?'lock-keyhole':'chevron-right')}</button>`;
- };
- const next=player&&nextDiscovery(player,worlds);
  return `<section class="sea-tasks"><h1>Görevler</h1>
- <div class="next-task"><span><small>SIRADAKİ ADIM</small><strong>${next?next.name:a.final&&!a.final.complete?'Finale devam et':a.finalWon?'Finali yeniden oyna':'Final görevi'}</strong></span>
- <button class="primary" ${next?'data-home-continue':'data-next-final'}>${next?'Adaya git':'Finale git'} ${symbol('arrow-right')}</button></div>
- <button class="quest-banner" data-home-feature="quests"><span>${symbol('shield-check')} Özel görevler</span><small>${(player?.learning.quests||[]).filter(t=>t.complete).length}/18 aşama · 6 görev rozeti ${symbol('chevron-right')}</small></button>
- <h2>Alıştırmalar</h2><div class="sea-grid">${['progress','transfer','studio'].map(card).join('')}</div>
- <h2>Macera</h2><div class="sea-grid">${['story','team','final'].map(card).join('')}</div></section>`;
+ <button class="next-task special-banner" data-home-feature="quests"><span><small>${count}/18 AŞAMA · 6 ROZET</small><strong>Özel görevler</strong></span><span class="special-go">${count?'Devam et':'Görevleri gör'} ${symbol('arrow-right')}</span></button>
+ <h2>Günlük hayattan</h2><div class="sea-grid">${homeFeatures.slice(3).map(card).join('')}</div>
+ <h2>Alıştırmalar</h2><div class="sea-grid">${homeFeatures.slice(0,3).map(card).join('')}</div></section>`;
 }

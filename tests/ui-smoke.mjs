@@ -28,7 +28,8 @@ async function tab(id){
  assert.equal(await page.locator('.journey-menu,.adventure-tabs').count(),0);
 }
 async function openFeature(id){
- await page.locator('[data-view="tasks"]').click();
+ if(id==='final'){await page.locator('[data-view="map"]').first().click();await page.locator('.sea-start[data-home-feature="final"]').click();return;}
+ await page.locator(['team','story'].includes(id)?'[data-view="profile"]':'[data-view="tasks"]').first().click();
  await page.locator('[data-home-feature="'+id+'"]').click();
 }
 async function checkMapLayout(){
@@ -60,12 +61,29 @@ try{
  for(const [width,height] of [[1536,698],[1920,870],[1280,720]]){await page.setViewportSize({width,height});const fit=await page.evaluate(()=>({scroll:document.documentElement.scrollHeight,client:innerHeight,side:document.querySelector('.sea-header').scrollHeight,sideClient:document.querySelector('.sea-header').clientHeight}));assert.ok(fit.scroll<=fit.client+1,JSON.stringify({member:true,width,height,...fit}));assert.ok(fit.side<=fit.sideClient+1,JSON.stringify(fit));const cards=await page.locator('.sea-label').evaluateAll(els=>els.map(el=>({scroll:el.scrollHeight,client:el.clientHeight})));for(const card of cards)assert.ok(card.scroll<=card.client+1,JSON.stringify(card));}await page.setViewportSize({width:1536,height:698});await shot('home');await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await shot('phone-home');await page.setViewportSize({width:1536,height:698});
  await page.locator('[data-home-continue]').click();await page.locator('.region-dialog').waitFor();assert.equal(await page.locator('.quiz-dialog').count(),0);await page.locator('#close-modal').click();
  await page.locator('.member-home [data-view="badges"]').click();await shot('badges');assert.equal(await page.locator('.badge-card').count(),30);await page.locator('[data-view="home"]').first().click();
- for(const id of ['story','transfer','team','progress','final']){await tab(id);await page.locator('#close-adventure').click();}await page.reload();await waitReady();assert.equal(await page.locator('.member-home').count(),1);
+ for(const id of ['story','transfer','team','progress','permissions','news','dialogue']){await tab(id);await page.locator('#close-adventure').click();}await page.reload();await waitReady();assert.equal(await page.locator('.member-home').count(),1);
  await page.locator('#open-adventure').click();await page.locator('.sea-world').waitFor();assert.equal(await page.locator('.sea-world .sea-isle').count(),6);assert.equal(await page.locator('.sea-world .sea-isle:disabled').count(),5);await page.locator('[data-view="home"]').first().click();await openFeature('progress');await page.getByText('Haftalık çalışma hedefim',{exact:true}).click();await page.locator('#weekly-goal').selectOption('5');await page.locator('#weekly-goal option[value="5"]:checked').waitFor({state:'attached'});await page.locator('#calm-experience').click();await page.locator('#calm-experience[aria-pressed="true"]').waitFor();assert.equal(await page.locator('html').getAttribute('data-calm'),'true');await page.locator('#calm-experience').click();await page.locator('#calm-experience[aria-pressed="false"]').waitFor();await shot('journey-overview');await page.locator('#close-adventure').click();await shot('tasks');await page.locator('[data-view="league"]').click();await page.locator('.league-summary').waitFor();await shot('league');await page.locator('#open-adventure').click();
  console.log('Home UI passed: welcome, three-step intro, six destinations, safe continuation, reload and desktop fit');
  await page.locator('[data-view="profile"]').first().click();await page.locator('.profile-screen').waitFor();
  for(const [width,height] of [[1536,698],[1920,870],[1280,720]]){await page.setViewportSize({width,height});const layout=await page.evaluate(()=>({page:document.documentElement.scrollHeight,view:innerHeight,card:document.querySelector('.profile-card').scrollHeight,cardClient:document.querySelector('.profile-card').clientHeight,side:document.querySelector('.sea-header').scrollHeight,sideClient:document.querySelector('.sea-header').clientHeight}));assert.ok(layout.page<=height+1,JSON.stringify({width,height,...layout}));assert.ok(layout.card<=layout.cardClient+1,JSON.stringify(layout));console.log('Profile fit',width,height,JSON.stringify(layout));}
- await page.setViewportSize({width:1536,height:698});await shot('profile');assert.match(await page.locator('.rank-progress').innerText(),/150 XP kaldı/);
+ await page.setViewportSize({width:1536,height:698});await shot('profile');await page.locator('[data-account]').click();await shot('account-summary');
+ assert.doesNotMatch(await page.locator('.account-dialog').innerText(),/çıkış|undefined/i);await page.locator('#account-close').click();assert.match(await page.locator('.rank-progress').innerText(),/150 XP kaldı/);
+ for(const [id,task,picks] of [['permissions','sketch',[1,0,0]],['news','ice',[0,2]],['dialogue','voice',[1]]]){
+  await tab(id);assert.equal(await page.locator('.workshop-card').count(),4);
+  await page.setViewportSize({width:360,height:740});await shot(id);
+  assert.ok(await page.locator('#adventure-content').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await page.locator('[data-transfer="'+id+'-'+task+'"]').click();
+  await shot(id+'-quiz');
+  for(const [i,v] of picks.entries()){
+   if(id==='permissions')await page.locator('[data-match="'+i+'"]').selectOption(String(v));
+   else await page.locator('[data-option="'+v+'"]').click();
+  }
+  await page.locator('#answer-action').click();await page.locator('.answer-success').waitFor();
+  await page.locator('#continue-answer').click();
+  await page.locator('[data-section="'+id+'"] .quest-intro').filter({hasText:'1/4'}).waitFor();
+  await page.locator('#close-adventure').click();
+  await page.setViewportSize({width:1536,height:698});
+ }
 
  await page.locator('[data-view="map"]').first().click();assert.equal(await page.locator('button.sea-isle[data-world="account"]').isDisabled(),true);assert.equal(await page.locator('button.sea-isle[data-world="message"]').isEnabled(),true);
  for(const [mission,index] of [['account',3],['account',4],['privacy',4],['kindness',2],['message',0],['privacy',0],['kindness',3],['truth',1],['gaming',2],['kindness',0],['account',1]]){
@@ -89,7 +107,7 @@ try{
  console.log('Sequential map locks and all four new activity widgets passed');
 
  await tab('story');assert.equal(await page.locator('[data-path]').count(),0);await shot('story');await tab('quests');assert.equal(await page.locator('.quest-card button:disabled').count(),4);
- await tab('final');assert.equal(await page.locator('#start-final').isDisabled(),true);await tab('collection');assert.equal(await page.locator('dialog[open]').count(),0);
+ assert.equal(await page.locator('.sea-tasks [data-home-feature="final"]').count(),0);await tab('collection');assert.equal(await page.locator('dialog[open]').count(),0);
  await page.locator('[data-buy="shield"]').click();assert.ok(await page.locator('#shop-confirm').isDisabled());
  const d=fresh();d.total=1200;for(const [id,list] of Object.entries(answers)){d.done.push(id);for(let i=0;i<list.length;i++)d.claimed.push(id+':'+i);}d.adventure={path:'social',introduced:true};
  await db.prepare('UPDATE players SET document=?,xp=?,completed=6 WHERE username=?').bind(JSON.stringify(d),1200,'UI_Kasif').run();

@@ -1,6 +1,6 @@
 import {realmArt} from './visual-scenes.mjs';
 import {questionMarkup,initialResponse,readyResponse,bindQuestion} from './question-ui.mjs';
-import {questProgress} from './expeditions.mjs';
+import {questProgress,workshopTasks,workshops} from './expeditions.mjs';
 import {drawBadge} from './badge-art.mjs';
 import {items,objectives,finalQuestions} from './adventure-data.mjs';
 import {worlds} from './worlds.mjs';
@@ -56,10 +56,15 @@ export function createAdventureUI(ctx){
 
  function finalPage(){const a=av(),r=a.final;return `<section class="final-intro"><div class="final-cloud" aria-hidden="true">${a.finalWon?'🛡️':'☁️'}</div><span class="eyebrow">BÜYÜK FİNAL</span><h2>${a.finalWon?'Ortak Kalkan parlıyor!':'Sis Bulutu’nu dağıt'}</h2><p>Finalde 6 soru var. En az 5 doğruyla Kalkan Muhafızı rozetini ve bir kez +90 XP kazan.</p><div class="final-gates">${worlds.map(w=>`<span class="${progress(w)===5?'ready':''}">${progress(w)===5?'✓':'○'} ${w.name}</span>`).join('')}</div>${r?.complete?`<p class="final-score"><b>${r.score} / 6 doğru</b> · ${r.passed?'Finali tamamladın!':'Yeni ipuçları öğrendin; tekrar deneyebilirsin.'}</p>${!r.passed?`<div class="final-review">${r.results.map((result,i)=>!result.correct?`<span>↻ ${finalQuestions[i].title}</span>`:'').join('')}</div>`:''}`:''}<button class="primary" id="start-final" ${!a.finalUnlocked||working?'disabled':''}>${!a.finalUnlocked?'Önce 6 ışık parçasını tamamla':r&&!r.complete?'Finale kaldığım yerden devam':a.finalWon?'Finali yeniden keşfet':'Finale başla'} →</button><small>Finalde yanlış cevap XP düşürmez. Her kararın ardından açıklama görürsün; yeniden denemek serbest.</small></section>`;}
  const startLearning=async(body,kind)=>{if(working)return;working=true;draw();try{const r=await game(body);working=false;render();onLearning(kind,r.player.learning[kind+'Run']);}catch(e){working=false;error=e.message;draw();}};
+ function workshopPage(group){
+  const done=new Set(getPlayer().learning.workshops.filter(t=>t.complete&&t.group===group.id).map(t=>t.id));
+  return `<div class="quest-intro"><b>${done.size}/4 tamamlandı</b> · ${group.tag}. İstediğin karttan başla.</div><div class="quest-grid">${workshopTasks.filter(t=>t.group===group.id).map((t,i)=>`<article class="quest-card workshop-card"><span class="work-step">${done.has(t.id)?'✓':i+1}</span><div><h3>${t.title}</h3><p>${t.text}</p></div><button class="secondary" data-transfer="${t.id}" ${working?'disabled':''}>${done.has(t.id)?'Tekrar çöz':'Başla'}</button></article>`).join('')}</div>`;
+ }
  function draw(){
   const p=getPlayer(),labels={quests:'Özel görevler',story:'Ada hikâyesi',transfer:'Görsel görevler',progress:'Tekrar yap',team:'Takım görevleri',final:'Final görevi'};
   const pages={quests:questPage,story,transfer:transferPage,team,progress:progressPage,final:finalPage};
-  const title=labels[tab],body=pages[tab]();
+  const group=workshops.find(w=>w.id===tab);
+  const title=group?.title||labels[tab],body=group?workshopPage(group):pages[tab]();
   const scroll=$('#adventure-content')?.scrollTop||0;
   modal.setAttribute('aria-label',title);
   modal.className='adventure-dialog journey-dialog solo';
@@ -97,6 +102,7 @@ export function createAdventureUI(ctx){
  function practiceReward(world){modal.className='reward-dialog';modal.innerHTML=`<div class="modal-top"><b>Isınma turu tamamlandı</b><button class="close-button" id="practice-close" aria-label="Isınma sonucunu kapat">${icon('close')}</button></div><div class="reward-screen">${portrait(getPlayer().avatar)}<h2>Artık biraz daha hazırsın!</h2><p>Bu turda ipuçlarını denedin. XP, rozet ve kayıtlı keşif ilerlemen değişmedi.</p><div class="reward-actions"><button class="primary" id="practice-real">${world.name} keşfine dön →</button></div></div>`;$('#practice-close').onclick=()=>modal.close();$('#practice-real').onclick=()=>onWorld(world.id);}
  return {open,finishFinal,practiceReward,finishLearning:async kind=>{
   const run=getPlayer().learning.transferRun;
+  if(kind==='transfer'&&run?.question.group)return open(run.question.group);
   if(kind!=='transfer'||!run?.question.stage)return open(kind==='transfer'?'transfer':'progress');
   const mission=questProgress(getPlayer().learning.quests).find(c=>c.skill===run.skill);
   const ok=run.results[0].correct,stage=run.question.stage;

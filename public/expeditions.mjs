@@ -61,3 +61,32 @@ export function missionBadges(player){
   badge('quests','Altı Ada Rehberi','6 özel görevi tamamla. '+completed+'/6',completed===6)
  ];
 }
+
+// Independent activities available before the first island.
+export const workshops=[
+ {id:'permissions',title:'İzin kontrolü',symbol:'🎛️',icon:'lock-keyhole',color:'#e5ecff',tag:'Uygulama izinlerini ayarla'},
+ {id:'news',title:'Haber dedektifi',symbol:'🔍',icon:'compass',color:'#dcf1ff',tag:'İddiayı kanıtlarla incele'},
+ {id:'dialogue',title:'Sohbet koçu',symbol:'💬',icon:'lightbulb',color:'#f1eaff',tag:'Konuşmanın devamını seç'}
+];
+const task=(group,id,skill,title,text,ask,options,correct,hint,why,extra)=>({
+ group,id:group+'-'+id,skill,title,text,ask,options,correct,hint,why,kind:'notice',from:workshops.find(w=>w.id===group).title,...extra
+});
+const settings=(id,title,text,labels,answer,hint,why)=>task('permissions',id,'privacy',title,text,'İşini görecek en az izinle ayarları yap.',[],answer,hint,why,
+ {type:'settings',fields:labels.map(label=>({label,options:['İzin verme','Kullanırken izin ver']}))});
+const report=(id,title,text,options,answer,hint,why)=>task('news',id,'truth',title,text,'İddiayla çelişen iki kanıtı seç.',options,answer,hint,why,{type:'evidence',pick:2});
+const talk=(id,title,a,b,options,correct,hint,why)=>task('dialogue',id,'kindness',title,a,'Ne yazarsın?',options,correct,hint,why,
+ {type:'comic',kind:'chat',panels:[{speaker:'Ece',avatar:'cat',text:a},{speaker:'Deniz',avatar:'fox',text:b},{speaker:'Sen',avatar:'pilot',text:'…'}]});
+export const workshopTasks=[
+ settings('sketch','Kâğıttan ekrana','Çizimini uygulamanın kamerasıyla tarayacaksın. Ses kaydı veya konum etiketi gerekmiyor.',['Kamera','Mikrofon','Konum'],[1,0,0],'Çizimi görüntülemek için hangi araç gerekli?','Kamera çizimi tarar. Mikrofon ve konum tarama için gereksiz.'),
+ settings('music','Gitar akordu','Uygulama gitarın sesini dinleyip teli ayarlamana yardım edecek.',['Kişiler','Kamera','Mikrofon'],[0,0,1],'Uygulama hangi duyunu taklit ediyor?','Ses için mikrofon yeterli. Kişilerin ve görüntün bu işlemde kullanılmıyor.'),
+ settings('stars','Gökyüzü haritası','Uygulama bulunduğun noktaya göre yıldız haritasını otomatik gösterecek. Kamera görüntüsü kullanmayacaksın.',['Mikrofon','Konum','Kamera'],[0,1,0],'Haritanın hangi noktadan gösterileceğini düşün.','Otomatik yer belirleme için kullanım sırasında konum yeterli.'),
+ settings('clock','Kum saati','Çevrim dışı bir sayaçla kitap okuma süreni tutacaksın. Başlat ve durdur düğmeleri var.',['Kamera','Mikrofon','Konum'],[0,0,0],'Bir izin istendiğinde kabul etmek zorunda mısın?','Sayaç cihazın saatini kullanır. Bu üç izne de ihtiyacı yok.'),
+ report('ice','Ağustosta kar mı?','Bir paylaşım “Bu görüntü bugün Ankara’da çekildi” diyor. Bugün 5 Ağustos.',['Aynı video üç yıl önce de yayımlanmış.','Paylaşım çok yorum almış.','Orijinal kayıtta şehir Erzurum.','Görüntüde kar var.'],[0,2],'Hem yeri hem zamanı kontrol et.','Eski kayıt bugünkü çekim iddiasıyla, kaynakta belirtilen şehir de Ankara iddiasıyla çelişiyor.'),
+ report('science','Bilim fuarı ertelendi mi?','Sınıfa gelen mesaj “Bugünkü bilim fuarı iptal edildi” diyor.',['Geçen yıl fuar iptal edilmiş.','Okul bugün fuarın başladığını duyurdu.','Arkadaşın mesajı iki kez iletti.','Öğretmenin şu an fuardan canlı yayın yapıyor.'],[1,3],'Bugün yaşananları gösteren kaynakları bul.','Güncel duyuru ve canlı yayın fuarın gerçekleştiğini gösterir.'),
+ report('animal','Hayvanat bahçesi haberi','Bir başlık “Bu hayvanat bahçesinde ilk kez panda doğdu” diyor.',['Parkın arşivinde 2018’de burada doğan panda var.','Veteriner bu doğumun parkta üçüncü olduğunu açıkladı.','Haberde yavrunun fotoğrafı var.','Yavruya isim aranıyor.'],[0,1],'Başlıktaki “ilk kez” ifadesine odaklan.','Daha önce gerçekleşen doğumlar ve veterinerin açıklaması bunun ilk doğum olmadığını gösteriyor.'),
+ report('bus','Ücretsiz servis söylentisi','Bir paylaşım “Bu hafta tüm müze servisleri herkese ücretsiz” diyor.',['Servisler sabah dokuzda kalkıyor.','Müze bu hafta yalnız öğrencilere ücretsiz diyor.','Bugünkü resmî tarifede yetişkin ücreti var.','Servislerde boş yer var.'],[1,2],'Herkes mi, belirli bir grup mu?','İki kaynak da ücretsiz yolculuğun herkes için geçerli olmadığını gösteriyor.'),
+ talk('voice','Herkes söz alsın','Sesli mesajları duyamıyorum.','Kararı ses kaydında anlattık.',['Kaydı biraz daha yüksek sesle gönderelim.','Kararı yazayım, senin fikrini de alalım.','Oylamayı senin yerine yapalım.'],1,'Ece hangi yolla konuşmayı takip edebilir?','Yazılı özet ve cevap verme fırsatı herkesin karara katılmasını sağlar.'),
+ talk('name','Bir harf hatası','Sunumda adımı yanlış yazmışsınız.','Şimdi değiştirmek zor.',['Doğru yazımını bana iletir misin? Sunumu düzelteyim.','Herkes seni tanıyor, sorun olmaz.','Sonraki ödevde düzeltiriz.'],0,'Sorunu şimdi çözmek mümkün mü?','Doğru yazımı sormak ve düzeltmek arkadaşına ve emeğine saygı gösterir.'),
+ talk('pause','Cevap gelmedi','Mert mesajımı gördü ama yazmadı.','Herkes onu etiketlesin!',['Bir kez de ben arayayım.','Onu gruptan çıkaralım.','Acil bir konu değil, uygun olduğunda yanıtlasın.'],2,'Görüldü işareti müsait olduğu anlamına gelir mi?','Bir mesajı görmek hemen yanıt verebilmek anlamına gelmez. Israrcı etiketler baskı yaratır.'),
+ talk('review','Yapıcı yorum','Afişimi nasıl buldunuz?','Renkler kötü olmuş.',['Ben de beğenmedim.','Başlık dikkat çekiyor. Yazıyı koyulaştırırsan daha rahat okurum.','Kimse üzülmesin, her şey mükemmel.'],1,'Hangi yorum hem saygılı hem uygulanabilir?','Somut bir öneri, kişinin emeğini küçümsemeden çalışmasını geliştirmesine yardım eder.')
+];

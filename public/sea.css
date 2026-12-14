@@ -306,9 +306,6 @@ body .shop-grid button.primary:disabled{background:#dae4ec;color:#44617a;box-sha
 @media(max-width:760px){.rank-progress{gap:6px;font-size:14px}}
 
 /* Özel görevler */
-.sea-tasks .quest-banner{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:16px 0;padding:15px 20px;background:#e0efff;color:#15487f;border:2px solid #b4d6fa;border-radius:18px;font-size:20px}
-.quest-banner span,.quest-banner small{display:flex;align-items:center;gap:8px}
-.quest-banner:hover{background:#cbe5ff}
 .quest-intro{color:#2b537e;padding:8px 0 16px;line-height:1.45}
 .quest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .quest-card{display:grid;grid-template-columns:70px minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px;background:#fff;border:1px solid #c8ddf6;border-radius:20px;box-shadow:0 3px #16385a0d}
@@ -322,4 +319,17 @@ body .shop-grid button.primary:disabled{background:#dae4ec;color:#44617a;box-sha
 .quest-result .emblem{width:120px;height:auto}
 .quest-result button{max-width:100%;white-space:normal;height:auto}
 @media(max-width:1050px){.quest-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.quest-card{grid-template-columns:52px minmax(0,1fr);gap:8px;padding:12px}.quest-art .emblem{width:50px}.quest-card button.secondary{grid-column:1/-1;width:100%}.quest-banner small{font-size:14px}}
+@media(max-width:560px){.quest-card{grid-template-columns:52px minmax(0,1fr);gap:8px;padding:12px}.quest-art .emblem{width:50px}.quest-card button.secondary{grid-column:1/-1;width:100%}}
+
+.sea-tasks button.special-banner{width:100%;text-align:left;background:linear-gradient(115deg,#164577,#1164ae);color:white;box-shadow:0 4px #10355729}
+.special-go,.work-count,.account-numbers{display:flex;align-items:center;gap:8px}
+.special-go{color:#163b66;background:#ffdc73;padding:10px 14px;border-radius:14px}
+.sea-tasks .sea-grid i{background:var(--tint)}
+.work-count{margin-top:10px;color:#16588f;font-size:14px;gap:5px}
+.work-count b{border-radius:5px;width:20px;height:6px;background:#dae7f4}
+.work-count .filled{background:#176ab3}
+.workshop-card{grid-template-columns:42px minmax(0,1fr) auto}
+.work-step,.account-numbers strong{background:#e6f2ff;color:#144f95;border-radius:14px;padding:10px;text-align:center;font-weight:900}
+.account-numbers{flex-wrap:wrap}
+.account-body h2{overflow-wrap:anywhere}
+@media(max-width:650px){.workshop-card{grid-template-columns:38px minmax(0,1fr)}.workshop-card button{grid-column:1/-1}.special-go{font-size:14px;padding:8px}.profile-heading .sea-extra{justify-content:flex-start;gap:6px}}

@@ -1,10 +1,9 @@
+import {workshops} from './expeditions.mjs';
 export const homeFeatures=[
- {id:'story',symbol:'✨',title:'Ada hikâyesi',color:'#eee8ff',tag:'Maceranın nedenini keşfet'},
  {id:'progress',symbol:'🌱',title:'Tekrar yap',color:'#e5f3df',tag:'Bir konuyu yeniden dene'},
  {id:'transfer',symbol:'🔎',title:'Görsel görevler',color:'#e1f1f7',tag:'Görseldeki ipuçlarını bul'},
- {id:'team',symbol:'🤝',title:'Takım görevleri',color:'#fff0d9',tag:'Birlikte düşün'},
  {id:'studio',symbol:'🔎',title:'Olaylar ve atölye',color:'#e5edf9',tag:'Bir olayı çöz, kendi çalışmanı hazırla'},
- {id:'final',symbol:'🛡️',title:'Final görevi',color:'#e4efe9',tag:'Altı adadan sonra açılır'}
+ ...workshops
 ];
 export function nextDiscovery(player,worlds){return worlds.find(w=>player.state.unlocked.includes(w.id)&&!player.state.cleared.includes(w.id))||worlds.find(w=>player.state.unlocked.includes(w.id)&&w.questions.some((_,i)=>player.state.review.includes(w.id+':'+i)))||null;}
 export function tourPage(step,{portrait,islandArt,worlds,icon,member}){
