@@ -12,3 +12,9 @@
 .studio-dialog nav{position:static;inset:auto;z-index:auto;border-top:0}.studio-dialog .creation-steps{display:flex;padding:0;border:0;background:transparent}.studio-dialog .studio-tabs{flex-shrink:0}.studio-dialog .studio-content{margin:0;width:auto;max-width:none}
 
 .studio-footer:has(#save-draft) .studio-save-note{display:none}.studio-footer:has(#save-draft) .studio-actions{margin:0 0 0 auto;flex-wrap:nowrap}.studio-footer .studio-actions button{font-size:16px;min-height:44px;white-space:nowrap}.studio-footer:has(#save-draft)>#studio-home{display:none}.studio-footer:has(#save-draft){flex-wrap:wrap}.studio-footer:has(#save-draft)>#studio-journey{min-width:135px}@media(max-width:560px){.studio-footer:has(#save-draft)>#studio-journey{display:none}.studio-footer:has(#save-draft) .studio-actions{width:100%;margin:0}.studio-footer .studio-actions button{white-space:normal}.studio-content:has(#creation-form)>.workshop-help{margin-bottom:10px}.studio-content:has(#creation-form)>h2{font-size:23px}.studio-content:has(#creation-form)>p{font-size:16px;line-height:1.45;margin-bottom:10px}}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;align-items:start}
+.gallery-grid .creation-preview{margin:0;overflow-wrap:anywhere;height:auto;max-height:none}
+.gallery-grid .creation-panels p{white-space:pre-wrap;overflow-wrap:anywhere}
+.publish-check{padding:14px;margin:12px 0;background:#e6f2ff;border-radius:15px;color:#164975}
+.publish-check summary{font-weight:900;cursor:pointer}
+.studio-content [data-show-gallery]{margin:0 0 12px}
